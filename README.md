@@ -77,14 +77,19 @@ The repository deploys as a single Vercel project: the React build is served sta
 
 The backend needs a hosted PostgreSQL database (Neon, Supabase, RDS, …) — Vercel does not provide one.
 
-1. Create the Postgres database and copy its connection string.
-2. Load the schema locally against it, then seed:
+1. Create the Postgres database (e.g. a free Neon or Supabase project) and copy its connection string. For Neon use the **pooled** string and keep `?sslmode=require`.
+2. Create the schema on it and copy the content from your local database:
    ```shell
+   # 1. schema
    cd code/quiz-backend
    DATABASE_URL="postgresql://…?sslmode=require" npm run db:migrate
-   DATABASE_URL="postgresql://…?sslmode=require" npm run db:seed
+
+   # 2. data: 600 quizzes, 8550 questions, the administrator account
+   #    (put the hosted URL in code/quiz-backend/.env as DATABASE_URL=… first)
+   cd ../..
+   node tools/load_hosted_db.mjs
    ```
-   (`npm run seed:quizzes` from the repo root adds the bilingual chapter quizzes in `new_quizzes/`.)
+   `load_hosted_db.mjs` reads the local database from the `PG*` settings in `.env` and writes to `DATABASE_URL`, copying tables in foreign-key order and skipping rows that already exist — safe to re-run. Alternatively, for an empty database you can use `npm run db:seed` (admin only) plus `npm run seed:quizzes` (the 24 bilingual chapter quizzes in `new_quizzes/`).
 3. Import the repo at [vercel.com/new](https://vercel.com/new); Framework Preset **Other**, root directory **repo root**. The build/install commands come from `vercel.json`, so nothing needs filling in.
 4. Add environment variables under **Settings → Environment Variables** (Production and Preview):
    - `DATABASE_URL` — the hosted Postgres URL (include `?sslmode=require`)
