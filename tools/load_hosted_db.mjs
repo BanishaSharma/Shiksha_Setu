@@ -115,35 +115,42 @@ for (const table of ordered) {
     continue;
   }
   const columns = fields.map((f) => f.name);
-  const placeholders = columns.map((_, i) => `$${i + 1}`).join(", ");
-  const sql =
-    `insert into ${quote(table)} (${columns.map(quote).join(", ")}) ` +
-    `values (${placeholders}) on conflict do nothing`;
+  const columnList = columns.map(quote).join(", ");
+
+  // Multi-row inserts: one round trip per batch instead of one per row. The
+  // hosted database is usually far away, so round-trip count dominates.
+  const BATCH = Math.max(1, Math.min(200, Math.floor(30000 / columns.length)));
+  const serialize = (v) =>
+    v !== null && typeof v === "object" && !(v instanceof Date) && !Buffer.isBuffer(v)
+      ? JSON.stringify(v)
+      : v;
 
   let inserted = 0;
-  const BATCH = 100;
   for (let i = 0; i < rows.length; i += BATCH) {
-    for (const row of rows.slice(i, i + BATCH)) {
-      const values = columns.map((c) => {
-        const v = row[c];
-        // pg hands objects/arrays back as JS values; send them as JSON text so
-        // json/jsonb columns round-trip and nothing gets stringified oddly.
-        return v !== null && typeof v === "object" && !(v instanceof Date) && !Buffer.isBuffer(v)
-          ? typeof v === "string"
-            ? v
-            : JSON.stringify(v)
-          : v;
-      });
-      try {
-        const res = await target.query(sql, values);
-        inserted += res.rowCount ?? 0;
-      } catch (err) {
-        console.error(`\nFailed on ${table}: ${err.message}`);
-        console.error(`Broken row: ${JSON.stringify(row).slice(0, 400)}`);
-        await source.end();
-        await target.end();
-        process.exit(1);
-      }
+    const chunk = rows.slice(i, i + BATCH);
+    const params = [];
+    const tuples = chunk.map(
+      (row) =>
+        "(" +
+        columns
+          .map((c) => {
+            params.push(serialize(row[c]));
+            return `$${params.length}`;
+          })
+          .join(", ") +
+        ")"
+    );
+    const sql =
+      `insert into ${quote(table)} (${columnList}) values ${tuples.join(", ")} on conflict do nothing`;
+    try {
+      const res = await target.query(sql, params);
+      inserted += res.rowCount ?? 0;
+    } catch (err) {
+      console.error(`\nFailed on ${table}: ${err.message}`);
+      console.error(`Rows ${i + 1}-${i + chunk.length} of the table failed.`);
+      await source.end();
+      await target.end();
+      process.exit(1);
     }
     process.stdout.write(`\r  ${table}: ${Math.min(i + BATCH, rows.length)}/${rows.length}   `);
   }

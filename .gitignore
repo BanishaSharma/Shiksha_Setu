@@ -508,3 +508,4 @@ pnpm-debug.log*
 
 # Hosted database URL, used only for migrations/loading the hosted copy
 .env.hosted
+.neon
