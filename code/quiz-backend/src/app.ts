@@ -25,6 +25,11 @@ const isServerless = process.env.VERCEL === "1";
 
 const app = express();
 
+// Behind Vercel (and any reverse proxy) the client address arrives in
+// X-Forwarded-For; without this, express-rate-limit buckets every visitor
+// under the proxy's IP and one user's attempts can lock out everyone.
+app.set("trust proxy", 1);
+
 // Security headers with permissive CSP for local Vite development
 app.use(helmet({ contentSecurityPolicy: false }));
 
