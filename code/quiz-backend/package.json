@@ -10,6 +10,8 @@
     "start": "node dist/server.js",
     "db:migrate": "tsx src/db/migrate.ts",
     "db:seed": "tsx src/db/seed.ts",
+    "db:migrate:hosted": "node --env-file=.env.hosted --import tsx src/db/migrate.ts",
+    "db:seed:hosted": "node --env-file=.env.hosted --import tsx src/db/seed.ts",
     "test": "tsx --test src/utils/scoring.test.ts src/schemas/i18n.test.ts"
   },
   "keywords": [],

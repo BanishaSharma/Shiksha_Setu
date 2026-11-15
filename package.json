@@ -19,6 +19,8 @@
     "typecheck": "cd code/quiz-backend && npx tsc --noEmit",
     "db:migrate": "npm --prefix code/quiz-backend run db:migrate",
     "db:seed": "npm --prefix code/quiz-backend run db:seed",
+    "db:migrate:hosted": "npm --prefix code/quiz-backend run db:migrate:hosted",
+    "db:load:hosted": "node --env-file=code/quiz-backend/.env.hosted tools/load_hosted_db.mjs",
     "seed:quizzes": "node tools/seed_new_quizzes.mjs"
   }
 }

@@ -40,14 +40,7 @@ Web platform for Classes 8–10 (Punjab, India) with Student, Teacher, and Admin
 1. **Backend**: `npm run dev:backend` (Runs on `http://localhost:5000`)
 2. **Frontend**: `npm run dev:frontend` (Runs on `http://localhost:5173`, proxies `/api` to port 5000)
 3. **Database migrations**: `npm run db:migrate`
-4. **Demo Accounts** (Password: `Password@123`):
-   - Admin: `admin@shikshasetu.gov.in`
-   - Class 8 Student: `gurleen.class8@punjab.gov.in`
-   - Class 9 Student: `harman.class9@punjab.gov.in`
-   - Class 10 Student: `simran.class10@punjab.gov.in`
-   - Teacher (Class 8 & 10): `harpreet.math@punjab.gov.in`
-   - Teacher (Class 9): `manjit.math@punjab.gov.in`
-   - Teacher (Class 10): `gurpreet.teacher@punjab.gov.in`
+4. **Accounts**: the platform ships with one account, the state administrator (`admin@shikshasetu.gov.in`). Teachers are added by invite and students through registration, both from the admin dashboard. No demo logins exist and no credentials are shown on the login page.
 
 ## Setup
 
@@ -78,27 +71,26 @@ The repository deploys as a single Vercel project: the React build is served sta
 The backend needs a hosted PostgreSQL database (Neon, Supabase, RDS, …) — Vercel does not provide one.
 
 1. Create the Postgres database (e.g. a free Neon or Supabase project) and copy its connection string. For Neon use the **pooled** string and keep `?sslmode=require`.
-2. Create the schema on it and copy the content from your local database:
+2. Keep the hosted URL separate from local development. Local dev keeps using the `PG*` settings in `code/quiz-backend/.env`; the hosted URL lives in its own gitignored file:
    ```shell
-   # 1. schema
-   cd code/quiz-backend
-   DATABASE_URL="postgresql://…?sslmode=require" npm run db:migrate
-
-   # 2. data: 600 quizzes, 8550 questions, the administrator account
-   #    (put the hosted URL in code/quiz-backend/.env as DATABASE_URL=… first)
-   cd ../..
-   node tools/load_hosted_db.mjs
+   cp code/quiz-backend/.env.hosted.example code/quiz-backend/.env.hosted
+   # paste the Neon URL into DATABASE_URL inside .env.hosted
    ```
-   `load_hosted_db.mjs` reads the local database from the `PG*` settings in `.env` and writes to `DATABASE_URL`, copying tables in foreign-key order and skipping rows that already exist — safe to re-run. Alternatively, for an empty database you can use `npm run db:seed` (admin only) plus `npm run seed:quizzes` (the 24 bilingual chapter quizzes in `new_quizzes/`).
-3. Import the repo at [vercel.com/new](https://vercel.com/new); Framework Preset **Other**, root directory **repo root**. The build/install commands come from `vercel.json`, so nothing needs filling in.
-4. Add environment variables under **Settings → Environment Variables** (Production and Preview):
+3. Create the schema on the hosted database and copy the content from your local one:
+   ```shell
+   npm run db:migrate:hosted   # schema: 8 migrations
+   npm run db:load:hosted      # 600 quizzes, 8550 questions, the admin account
+   ```
+   `tools/load_hosted_db.mjs` reads the local database through the `PG*` settings in `.env` and writes to the hosted `DATABASE_URL`, copying tables in foreign-key order and skipping rows that already exist — safe to re-run. For a completely empty database without the local copy, `npm run db:seed:hosted` creates just the administrator.
+4. Import the repo at [vercel.com/new](https://vercel.com/new); Framework Preset **Other**, root directory **repo root**. The build/install commands come from `vercel.json`, so nothing needs filling in.
+5. Add environment variables under **Settings → Environment Variables** (Production and Preview):
    - `DATABASE_URL` — the hosted Postgres URL (include `?sslmode=require`)
    - `JWT_SECRET` — a long random string (do not reuse the local one)
    - `FRONTEND_URL` — the deployment URL, e.g. `https://shikshasetu.vercel.app`
    - `NODE_ENV=production`
    - Optional: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` for real email delivery; without them reset/invite emails are logged to the function console.
    - Optional: `PG_POOL_MAX` (defaults to 3 per function instance on Vercel).
-5. Deploy. `https://<project>.vercel.app/api/health` should return `{"success":true,…}`.
+6. Deploy. `https://<project>.vercel.app/api/health` should return `{"success":true,…}`.
 
 Notes: the filesystem is read-only and ephemeral on Vercel, so nothing is written to disk at runtime; serverless instances are reused, so the pg pool stays small (`PG_POOL_MAX`). Use a pooled connection string (`-pooler`) if your database provider offers one.
 

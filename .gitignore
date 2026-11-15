@@ -505,3 +505,6 @@ pnpm-debug.log*
 .ncert_cache/
 .cloud-attachments/
 .vercel/
+
+# Hosted database URL, used only for migrations/loading the hosted copy
+.env.hosted
