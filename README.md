@@ -87,7 +87,7 @@ The backend needs a hosted PostgreSQL database (Neon, Supabase, RDS, …) — Ve
    - `DATABASE_URL` — the hosted Postgres URL (include `?sslmode=require`)
    - `JWT_SECRET` — a long random string (do not reuse the local one)
    - `FRONTEND_URL` — the deployment URL, e.g. `https://shikshasetu.vercel.app`
-   - `NODE_ENV=production`
+   - Do **not** set `NODE_ENV`: Vercel provides it for the runtime, and setting it as a project variable makes `npm install` skip the dev dependencies the build needs (`tsc`, `vite`).
    - Optional: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` for real email delivery; without them reset/invite emails are logged to the function console.
    - Optional: `PG_POOL_MAX` (defaults to 3 per function instance on Vercel).
 6. Deploy. `https://<project>.vercel.app/api/health` should return `{"success":true,…}`.
