@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  font-family: 'Inter', 'Noto Sans Gurmukhi', 'Raavi', system-ui, -apple-system, sans-serif;
+}
+
+[lang="pa"], .font-gurmukhi {
+  font-family: 'Noto Sans Gurmukhi', 'Raavi', sans-serif;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  /* Avoid a rubber-band gap above the sticky header on iOS. */
+  overscroll-behavior-y: none;
+  /* Keep content clear of the home indicator / gesture bar. */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* iOS Safari zooms the page whenever a focused field is smaller than 16px.
+   Keep every control at 16px on phones so the layout stays put while typing. */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Minimum comfortable touch target for the main controls (WCAG 2.5.5). */
+  .tap-target {
+    min-height: 44px;
+  }
+
+  /* Small pills and icon buttons across the dashboards are hard to hit
+     with a thumb; give every button a phone-sized hit area. */
+  button {
+    min-height: 40px;
+  }
+}
+
+/* Horizontal tab strips on phones: swipeable, with the scrollbar hidden. */
+.scroll-x {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect the notch on landscape phones. */
+@supports (padding: max(0px)) {
+  .safe-x {
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+  }
+}

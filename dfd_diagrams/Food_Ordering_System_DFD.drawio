@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-09-07T14:00:00.000Z" agent="Antigravity DFD Engine" version="24.0.0" type="device">
+  <diagram id="FOS_Level_0" name="Food Ordering System (FOS) — DFD Level 0 (Context Diagram)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="E_Cust" value="Customer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="90" y="210" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="P_FOS" value="FOS&#xa;(0.0)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="410" y="185" width="120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="E_Kit" value="Kitchen" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="710" y="170" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="E_Mgr" value="Manager" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="400" y="420" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="flow1" value="Order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E_Cust" target="P_FOS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow2" value="Bill" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_FOS" target="E_Cust">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow3" value="food order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.4;entryX=0;entryY=0.5;" edge="1" parent="1" source="P_FOS" target="E_Kit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="flow4" value="Report" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="P_FOS" target="E_Mgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="FOS_Level_1" name="Food Ordering System (FOS) — DFD Level 1 (System Decomposition)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="E_Cust" value="Customer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="80" y="130" width="140" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="E_Kit" value="Kitchen" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="800" y="130" width="140" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="E_Mgr" value="Manager" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="440" y="600" width="140" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="P_Order" value="Order Processing&#xa;(1)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="445" y="105" width="130" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="P_Report" value="Generate Report&#xa;(2)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="445" y="380" width="130" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="D_Inv" value="Inventory" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="170" y="280" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="D_Ord" value="Orders" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="680" y="280" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="Order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E_Cust" target="P_Order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="Bill" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_Order" target="E_Cust">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="food order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_Order" target="E_Kit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" value="Order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_Order" target="D_Ord">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" value="Inventory details" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_Order" target="D_Inv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" value="Inventory Details" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="D_Inv" target="P_Report">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" value="Order details" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="D_Ord" target="P_Report">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f8" value="Report" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_Report" target="E_Mgr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="FOS_Level_2" name="Food Ordering System (FOS) — DFD Level 2 (Process 1: Order Processing)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="680" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="E_Cust" value="Customer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="80" y="140" width="140" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="E_Kit" value="Kitchen" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="720" y="140" width="140" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="P_11" value="Receive Order&#xa;(1.1)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="405" y="115" width="130" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="P_12" value="Generate Bill&#xa;(1.2)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="405" y="360" width="130" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E_Cust" target="P_11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="food order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_11" target="E_Kit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="food order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_11" target="P_12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" value="Bill" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" edge="1" parent="1" source="P_12" target="E_Cust">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="FOS_Level_2_Extended" name="Food Ordering System (FOS) — DFD Level 2 Extended (With Data Stores)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="E_Cust" value="Customer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="70" y="140" width="130" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="E_Kit" value="Kitchen" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="810" y="140" width="130" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="P_11" value="Receive Order&#xa;(1.1)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="445" y="110" width="130" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="P_12" value="Generate Bill&#xa;(1.2)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="445" y="420" width="130" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="D_Inv" value="Inventory" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="170" y="285" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="D_Ord" value="Orders" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="680" y="285" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E_Cust" target="P_11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="food order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_11" target="E_Kit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="food order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_11" target="P_12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" value="Record Order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_11" target="D_Ord">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" value="Deduct Stock" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_11" target="D_Inv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" value="Pricing details" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="D_Ord" target="P_12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" value="Bill" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" edge="1" parent="1" source="P_12" target="E_Cust">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="DFD_Template" name="DFD Levels Hierarchy Template &amp; Convention Rules (PDF Page 1)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1150" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="T_L0_E1" value="E1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="90" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="T_L0_P" value="System" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="230" y="85" width="85" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="T_L0_E2" value="E2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="400" y="100" width="90" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="T_L1_D1" value="D1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="210" y="235" width="125" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="T_L1_E1" value="E1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="320" width="90" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="T_L1_P1" value="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="232" y="305" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="T_L1_P2" value="2" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="372" y="305" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="T_L1_E2" value="E2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="510" y="320" width="90" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="T_L1_P3" value="3" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="302" y="425" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="T_L2_E1" value="E1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="590" width="90" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="T_L2_P11" value="1.1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="232" y="575" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="T_L2_P12" value="1.2" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="372" y="575" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="T_L2_E2" value="E2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="510" y="590" width="90" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="T_L2_P13" value="1.3" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="232" y="680" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="T_L2_D1" value="D1" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="352" y="700" width="120" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L0_E1" target="T_L0_P">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L0_E2" target="T_L0_P">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L1_E1" target="T_L1_P1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L1_P1" target="T_L1_D1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L1_D1" target="T_L1_P1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L1_P1" target="T_L1_P2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L1_P2" target="T_L1_E2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L1_P2" target="T_L1_P3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L1_P3" target="T_L1_E1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L2_E1" target="T_L2_P11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L2_P11" target="T_L2_P12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L2_P12" target="T_L2_E2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L2_P11" target="T_L2_P13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L2_P13" target="T_L2_E1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L2_P12" target="T_L2_D1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="T_L2_D1" target="T_L2_P12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

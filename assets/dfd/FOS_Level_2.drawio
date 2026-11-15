@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-09-07T14:00:00.000Z" agent="Antigravity DFD Engine" version="24.0.0" type="device">
+  <diagram id="FOS_Level_2" name="Food Ordering System (FOS) — DFD Level 2 (Process 1: Order Processing)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="680" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="E_Cust" value="Customer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="80" y="140" width="140" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="E_Kit" value="Kitchen" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="720" y="140" width="140" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="P_11" value="Receive Order&#xa;(1.1)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="405" y="115" width="130" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="P_12" value="Generate Bill&#xa;(1.2)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="405" y="360" width="130" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E_Cust" target="P_11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="food order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_11" target="E_Kit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="food order" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_11" target="P_12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" value="Bill" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" edge="1" parent="1" source="P_12" target="E_Cust">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

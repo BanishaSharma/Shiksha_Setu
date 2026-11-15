@@ -1,0 +1,24 @@
+node_modules/
+.next/
+.vercel/
+.git/
+
+# Local-only material, not needed by the deployment
+tools/
+journals/
+docs/
+screenshots/
+dfd_diagrams/
+project-proposal/
+project-report-final/
+project-report-prototype-stage/
+data_cleanup/
+data_pa_class10/
+data_pa_all_classes/
+new_quizzes/
+.ncert_cache/
+quizzes/
+*.log
+*.md
+.env
+.env.*

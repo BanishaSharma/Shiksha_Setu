@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 720" width="100%" height="100%" style="background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="#fafafa"/>
+  <rect x="15" y="15" width="990" height="690" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <g id="header">
+    <text x="35" y="48" font-size="18" font-weight="700" fill="#0f172a">Food Ordering System (FOS) — DFD Level 1 (System Decomposition)</text>
+    <text x="35" y="68" font-size="12" fill="#64748b">Order Processing, Reporting, Orders &amp; Inventory Data Stores (PDF Page 2)</text>
+  </g>
+  <g id="legend" transform="translate(530, 28)">
+    <rect x="0" y="0" width="460" height="42" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="12" y="12" width="18" height="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="36" y="25" font-size="11" font-weight="600" fill="#0369a1">Square = Entity (E)</text>
+    <circle cx="165" cy="21" r="9" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5"/>
+    <text x="180" y="25" font-size="11" font-weight="600" fill="#6b21a8">Circle = Process (P)</text>
+    <line x1="300" y1="14" x2="320" y2="14" stroke="#d97706" stroke-width="2"/>
+    <line x1="300" y1="28" x2="320" y2="28" stroke="#d97706" stroke-width="2"/>
+    <text x="326" y="25" font-size="11" font-weight="600" fill="#92400e">Tracked = Data Store (D)</text>
+  </g>
+  <g id="edges">
+    <path d="M 150.0 149.5 Q 302.6 69.4 445.1 166.3" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="276.6" y="58.4" width="52.0" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="302.6" y="73.4" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">Order</text>
+    <path d="M 445.0 168.6 Q 295.5 83.6 150.0 175.5" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="270.5" y="72.6" width="50.0" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="295.5" y="87.6" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">Bill</text>
+    <path d="M 575.0 168.6 L 870.0 162.5" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="678.5" y="154.6" width="88.0" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="722.5" y="169.6" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">food order</text>
+    <path d="M 567.2 200.9 L 760.0 305.0" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="637.6" y="241.9" width="52.0" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="663.6" y="256.9" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">Order</text>
+    <path d="M 452.3 200.0 L 250.0 305.0" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="282.0" y="241.5" width="138.4" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="351.2" y="256.5" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">Inventory details</text>
+    <path d="M 250.0 305.0 L 452.8 414.2" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="282.2" y="348.6" width="138.4" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="351.4" y="363.6" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">Inventory Details</text>
+    <path d="M 760.0 305.0 L 566.7 413.2" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="608.6" y="348.1" width="109.6" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="663.4" y="363.1" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">Order details</text>
+    <path d="M 510.0 510.0 L 510.0 632.5" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="480.4" y="560.2" width="59.2" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="510.0" y="575.2" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">Report</text>
+  </g>
+  <g id="nodes">
+    <g id="E_Cust">
+      <rect x="80" y="130" width="140" height="65" rx="0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+      <text x="150.0" y="167.5" font-size="13" font-weight="700" fill="#0369a1" text-anchor="middle">Customer</text>
+    </g>
+    <g id="E_Kit">
+      <rect x="800" y="130" width="140" height="65" rx="0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+      <text x="870.0" y="167.5" font-size="13" font-weight="700" fill="#0369a1" text-anchor="middle">Kitchen</text>
+    </g>
+    <g id="E_Mgr">
+      <rect x="440" y="600" width="140" height="65" rx="0" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+      <text x="510.0" y="637.5" font-size="13" font-weight="700" fill="#0369a1" text-anchor="middle">Manager</text>
+    </g>
+    <g id="P_Order">
+      <circle cx="510.0" cy="170.0" r="65.0" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.5"/>
+      <text x="510.0" y="166.0" font-size="13" font-weight="700" fill="#581c87" text-anchor="middle">Order Processing</text>
+      <text x="510.0" y="182.0" font-size="13" font-weight="600" fill="#581c87" text-anchor="middle">(1)</text>
+    </g>
+    <g id="P_Report">
+      <circle cx="510.0" cy="445.0" r="65.0" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.5"/>
+      <text x="510.0" y="441.0" font-size="13" font-weight="700" fill="#581c87" text-anchor="middle">Generate Report</text>
+      <text x="510.0" y="457.0" font-size="13" font-weight="600" fill="#581c87" text-anchor="middle">(2)</text>
+    </g>
+    <g id="D_Inv">
+      <rect x="170" y="280" width="160" height="50" fill="#fef3c7" stroke="none"/>
+      <line x1="170" y1="280" x2="330" y2="280" stroke="#d97706" stroke-width="3"/>
+      <line x1="170" y1="330" x2="330" y2="330" stroke="#d97706" stroke-width="3"/>
+      <text x="250.0" y="309.0" font-size="13" font-weight="700" fill="#92400e" text-anchor="middle">Inventory</text>
+    </g>
+    <g id="D_Ord">
+      <rect x="680" y="280" width="160" height="50" fill="#fef3c7" stroke="none"/>
+      <line x1="680" y1="280" x2="840" y2="280" stroke="#d97706" stroke-width="3"/>
+      <line x1="680" y1="330" x2="840" y2="330" stroke="#d97706" stroke-width="3"/>
+      <text x="760.0" y="309.0" font-size="13" font-weight="700" fill="#92400e" text-anchor="middle">Orders</text>
+    </g>
+  </g>
+  <text x="35" y="695" font-size="11" fill="#94a3b8">Conforms to Gane &amp; Sarson / Yourdon DFD Conventions: Circle (P), Square (E), Tracked (D). Allowed: P-P, E-P, P-D.</text>
+</svg>

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-09-07T14:00:00.000Z" agent="Antigravity DFD Engine" version="24.0.0" type="device">
+  <diagram id="ShikshaSetu_Level_0" name="ShikshaSetu Educational Portal — DFD Level 0 (Context Diagram)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1080" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="E_Student" value="Student Candidate&#xa;(Class 8-10)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="80" y="240" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="P_System" value="ShikshaSetu&#xa;System (0.0)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="425" y="215" width="130" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="E_Teacher" value="Subject Teacher&#xa;(Faculty Member)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="740" y="140" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="E_Admin" value="School / Directorate&#xa;Administrator" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="740" y="380" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="Registration &amp; Answers" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E_Student" target="P_System">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="Scorecard &amp; Solutions" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_System" target="E_Student">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Quizzes &amp; Excel Sheets" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E_Teacher" target="P_System">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="Class Analytics &amp; Scores" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_System" target="E_Teacher">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="Allocations &amp; Credentials" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E_Admin" target="P_System">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" value="Audit Logs &amp; Metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P_System" target="E_Admin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ShikshaSetu_Level_1" name="ShikshaSetu Educational Portal — DFD Level 1 (System Decomposition)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1220" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="E_Student" value="Student" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="140" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="E_Teacher" value="Teacher" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="380" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="E_Admin" value="Administrator" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="620" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="P1" value="Auth &amp; Lifecycle&#xa;(1.0)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="280" y="120" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="P2" value="Institutional Admin&#xa;(2.0)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="280" y="595" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="P3" value="Assessment Authoring&#xa;(3.0)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="520" y="280" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="P4" value="Quiz Execution&#xa;(4.0)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="750" y="120" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="P5" value="Academic Doubts&#xa;(5.0)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="750" y="440" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="D1" value="D1: users &amp; profiles" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="480" y="145" width="170" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="D3" value="D3: curriculum classes" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="480" y="450" width="170" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="D5" value="D5: quizzes &amp; questions" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="920" y="240" width="170" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="D6" value="D6: attempts &amp; answers" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="920" y="120" width="170" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="D7" value="D7: doubts &amp; replies" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="920" y="460" width="170" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="D8" value="D8: audit_logs" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="480" y="625" width="170" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="Credentials" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E_Student" target="P1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Insert user" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P1" target="D1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Excel upload" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E_Teacher" target="P3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Save Quiz" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P3" target="D5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Stream Qs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="D5" target="P4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Score &amp; Answers" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P4" target="D6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Provision Teacher" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E_Admin" target="P2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="Log event" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P2" target="D8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ShikshaSetu_Level_2_Quiz" name="ShikshaSetu — DFD Level 2 (Process 4.0: Quiz Execution &amp; Scoring)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1140" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="E_Student" value="Enrolled Student" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="160" width="140" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="E_Teacher" value="Subject Teacher" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="840" y="440" width="140" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="P41" value="Quiz Discovery&#xa;(4.1)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="300" y="140" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="P42" value="Sanitized Stream&#xa;(4.2)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="540" y="140" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="P43" value="Scoring Engine&#xa;(4.3)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="540" y="380" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="P44" value="Gradebook&#xa;(4.4)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#F3E8FF;strokeColor=#7E22CE;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#581C87;" vertex="1" parent="1">
+          <mxGeometry x="300" y="380" width="110" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="D5" value="D5: quizzes &amp; questions" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="780" y="170" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="D6" value="D6: attempts &amp; answers" style="shape=partialRectangle;top=1;bottom=1;left=0;right=0;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.5;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="780" y="330" width="180" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="q1" value="Select chapter" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E_Student" target="P41">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q2" value="Start quiz (P-P)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P41" target="P42">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q3" value="Omit answer key" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="D5" target="P42">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q4" value="Questions A-D" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P42" target="E_Student">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q5" value="Submit answers" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="E_Student" target="P43">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q6" value="Verify keys" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="D5" target="P43">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q7" value="Save score" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P43" target="D6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q8" value="Read scores" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="D6" target="P44">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q9" value="Class Gradebook" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#334155;endArrow=classic;endFill=1;fontSize=11;fontColor=#0F172A;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="P44" target="E_Teacher">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
