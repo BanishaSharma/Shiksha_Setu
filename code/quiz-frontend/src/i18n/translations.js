@@ -4,7 +4,7 @@ export const translations = {
     // Branding
     appTitle: "ShikshaSetu",
     tagline: "Punjab State Education Learning & Assessment Platform",
-    govtPunjab: "Government of Punjab • Department of School Education",
+    brandSubtitle: "Learning & Assessment Platform",
     
     // Auth & Roles
     login: "Sign In",
@@ -192,7 +192,7 @@ export const translations = {
     continueQuiz: "Continue quiz",
     yesSubmit: "Yes, submit",
     submitting: "Submitting...",
-    enrolledCurriculum: "Enrolled Punjab State Government School Curriculum",
+    enrolledCurriculum: "Enrolled Punjab State School Curriculum",
     noAttemptsYet: "No quiz attempts recorded yet. Start a quiz from the curriculum!",
     attemptHistory: "Attempt History",
     recordedScores: "Your recorded scores and evaluations",
@@ -301,7 +301,7 @@ export const translations = {
     auditLogs: "Audit Logs",
     systemAuditTrail: "System Audit Trail",
     auditTrailDesc: "Complete, tamper-evident log of administrative and critical lifecycle events",
-    adminPortalDesc: "Centralised provisioning and audit oversight for Punjab Government Schools",
+    adminPortalDesc: "Centralised provisioning and audit oversight for schools",
     registeredTeachers: "Registered Teachers",
     registeredTeachersDesc: "Class assignments, lifecycle status, and security controls",
     enrolledStudents: "Enrolled Students",
@@ -353,7 +353,7 @@ export const translations = {
     // Branding
     appTitle: "ਸਿੱਖਿਆ ਸੇਤੂ",
     tagline: "ਪੰਜਾਬ ਰਾਜ ਸਿੱਖਿਆ ਸਿਖਲਾਈ ਅਤੇ ਮੁਲਾਂਕਣ ਪਲੇਟਫਾਰਮ",
-    govtPunjab: "ਪੰਜਾਬ ਸਰਕਾਰ • ਸਕੂਲ ਸਿੱਖਿਆ ਵਿਭਾਗ",
+    brandSubtitle: "ਸਿੱਖਿਆ ਅਤੇ ਮੁਲਾਂਕਣ ਪਲੇਟਫਾਰਮ",
 
     // Auth & Roles
     login: "ਲਾਗਇਨ ਕਰੋ",
@@ -540,7 +540,7 @@ export const translations = {
     continueQuiz: "ਕਵਿਜ਼ ਜਾਰੀ ਰੱਖੋ",
     yesSubmit: "ਹਾਂ, ਜਮ੍ਹਾਂ ਕਰੋ",
     submitting: "ਜਮ੍ਹਾਂ ਹੋ ਰਿਹਾ ਹੈ...",
-    enrolledCurriculum: "ਪੰਜਾਬ ਸਰਕਾਰੀ ਸਕੂਲ ਪਾਠਕ੍ਰਮ ਵਿੱਚ ਦਾਖਲ",
+    enrolledCurriculum: "ਪੰਜਾਬ ਰਾਜ ਸਕੂਲ ਪਾਠਕ੍ਰਮ ਵਿੱਚ ਦਾਖਲ",
     noAttemptsYet: "ਅਜੇ ਕੋਈ ਕਵਿਜ਼ ਕੋਸ਼ਿਸ਼ ਦਰਜ ਨਹੀਂ ਹੋਈ। ਪਾਠਕ੍ਰਮ ਤੋਂ ਕਵਿਜ਼ ਸ਼ੁਰੂ ਕਰੋ!",
     attemptHistory: "ਪੁਰਾਣੀਆਂ ਕੋਸ਼ਿਸ਼ਾਂ",
     recordedScores: "ਤੁਹਾਡੇ ਦਰਜ ਅੰਕ ਅਤੇ ਮੁਲਾਂਕਣ",
@@ -649,7 +649,7 @@ export const translations = {
     auditLogs: "ਆਡਿਟ ਲੌਗਜ਼",
     systemAuditTrail: "ਸਿਸਟਮ ਆਡਿਟ ਟ੍ਰੇਲ",
     auditTrailDesc: "ਪ੍ਰਸ਼ਾਸਕੀ ਅਤੇ ਮਹੱਤਵਪੂਰਨ ਘਟਨਾਵਾਂ ਦਾ ਪੂਰਾ ਰਿਕਾਰਡ",
-    adminPortalDesc: "ਪੰਜਾਬ ਸਰਕਾਰੀ ਸਕੂਲਾਂ ਲਈ ਕੇਂਦਰੀਕ੍ਰਿਤ ਪ੍ਰਬੰਧਨ ਅਤੇ ਨਿਗਰਾਨੀ",
+    adminPortalDesc: "ਸਕੂਲਾਂ ਲਈ ਕੇਂਦਰੀਕ੍ਰਿਤ ਪ੍ਰਬੰਧਨ ਅਤੇ ਨਿਗਰਾਨੀ",
     registeredTeachers: "ਰਜਿਸਟਰਡ ਅਧਿਆਪਕ",
     registeredTeachersDesc: "ਜਮਾਤ ਅਲਾਟਮੈਂਟ, ਖਾਤਾ ਸਥਿਤੀ ਅਤੇ ਸੁਰੱਖਿਆ ਕੰਟਰੋਲ",
     enrolledStudents: "ਦਾਖਲ ਵਿਦਿਆਰਥੀ",

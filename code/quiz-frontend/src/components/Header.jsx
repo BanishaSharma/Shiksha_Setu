@@ -46,12 +46,9 @@ export default function Header() {
               <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-none truncate">
                 {t('appTitle')}
               </h1>
-              <span className="hidden sm:inline text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">
-                Punjab Ed
-              </span>
             </div>
             <p className="text-[11px] text-slate-500 hidden sm:block">
-              {t('govtPunjab')}
+              {t('brandSubtitle')}
             </p>
           </div>
         </div>

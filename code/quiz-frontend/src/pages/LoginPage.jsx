@@ -410,7 +410,7 @@ export default function LoginPage() {
               {t('appTitle')}
             </div>
             <div className="text-[10px] text-slate-500 font-medium">
-              {t('govtPunjab')}
+              {t('brandSubtitle')}
             </div>
           </div>
         </div>
@@ -1019,7 +1019,7 @@ export default function LoginPage() {
 
       {/* Footer */}
       <footer className="text-center py-4 text-xs text-slate-400">
-        <div>ShikshaSetu • Government of Punjab Department of School Education</div>
+        <div>ShikshaSetu • Learning & Assessment Platform</div>
         <Link to="/privacy" className="inline-block mt-1 text-slate-500 hover:text-blue-600 hover:underline font-semibold">
           Privacy Policy
         </Link>

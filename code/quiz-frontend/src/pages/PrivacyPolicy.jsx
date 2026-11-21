@@ -127,7 +127,7 @@ export default function PrivacyPolicy() {
       </main>
 
       <footer className="text-center py-4 text-xs text-slate-400">
-        ShikshaSetu • Government of Punjab Department of School Education
+        ShikshaSetu • Learning & Assessment Platform
       </footer>
     </div>
   );
