@@ -50,7 +50,7 @@ export const resendVerificationSchema = z.object({
   email: z.string().trim().email("Please provide a valid email address.")
 });
 
-export const acceptTeacherInviteSchema = z.object({
+export const acceptInviteSchema = z.object({
   token: z.string().trim().min(1, "Invitation token is required."),
   password: passwordSchema
 });
@@ -73,7 +73,7 @@ export type LoginInput = z.infer<typeof loginSchema>;
 export type StudentRegisterInput = z.infer<typeof studentRegisterSchema>;
 export type VerifyEmailInput = z.infer<typeof verifyEmailSchema>;
 export type ResendVerificationInput = z.infer<typeof resendVerificationSchema>;
-export type AcceptTeacherInviteInput = z.infer<typeof acceptTeacherInviteSchema>;
+export type AcceptInviteInput = z.infer<typeof acceptInviteSchema>;
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;

@@ -32,7 +32,7 @@ import { AppError } from "../middleware/errorHandler.js";
 import type {
   LoginInput,
   StudentRegisterInput,
-  AcceptTeacherInviteInput,
+  AcceptInviteInput,
   ChangePasswordInput,
   ResetPasswordInput
 } from "../schemas/auth.schema.js";
@@ -357,10 +357,11 @@ export async function resendVerificationEmail(
 }
 
 /**
- * Teacher accepts admin invitation, verifies email, and establishes initial password.
+ * Teacher or student accepts an admin invitation and establishes their own
+ * password. Both invitation kinds share one single-use, 48-hour token flow.
  */
-export async function acceptTeacherInvite(
-  input: AcceptTeacherInviteInput,
+export async function acceptInvite(
+  input: AcceptInviteInput,
   ipAddress?: string
 ): Promise<{ message: string }> {
   const tokenHash = hashToken(input.token);
@@ -371,14 +372,14 @@ export async function acceptTeacherInvite(
   }
 
   if (record.usedAt) {
-    throw new AppError("This teacher invitation has already been accepted.", 400);
+    throw new AppError("This invitation has already been accepted.", 400);
   }
 
   if (new Date() > new Date(record.expiresAt)) {
     throw new AppError("Invitation link has expired. Please contact your school administrator for a new invitation.", 400);
   }
 
-  if (record.tokenType !== "teacher_invite") {
+  if (record.tokenType !== "teacher_invite" && record.tokenType !== "student_invite") {
     throw new AppError("Invalid invitation token.", 400);
   }
 
@@ -389,15 +390,16 @@ export async function acceptTeacherInvite(
   await updateUserStatus(record.userId, true, "active");
   await markVerificationTokenUsed(record.id);
 
+  const isTeacher = record.tokenType === "teacher_invite";
   await logAuditAction({
     userId: record.userId,
-    action: "TEACHER_ACCEPT_INVITE_ACTIVE",
-    resourceType: "teacher",
+    action: isTeacher ? "TEACHER_ACCEPT_INVITE_ACTIVE" : "STUDENT_ACCEPT_INVITE_ACTIVE",
+    resourceType: isTeacher ? "teacher" : "student",
     resourceId: record.userId,
     ipAddress
   });
 
-  return { message: "Teacher account activated successfully. You can now log in." };
+  return { message: "Account activated successfully. You can now log in." };
 }
 
 /**

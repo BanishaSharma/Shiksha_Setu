@@ -11,6 +11,18 @@ import type { Transporter } from "nodemailer";
  *   SMTP_PASS   SMTP password / app password
  *   EMAIL_FROM  optional "Name <address>" sender (defaults to SMTP_USER)
  *
+ * Gmail OAuth 2.0 instead of a password (needed when the Google account cannot
+ * create app passwords — Advanced Protection, security-key-only 2SV, managed
+ * Workspace accounts). When all three are set, mail is delivered through the
+ * Gmail REST API with the `gmail.send` scope, which takes priority over SMTP:
+ *   GMAIL_CLIENT_ID / GMAIL_CLIENT_SECRET / GMAIL_REFRESH_TOKEN
+ *
+ * The Gmail API is used instead of smtp.gmail.com + XOAUTH2 on purpose: SMTP
+ * auth only accepts the restricted `mail.google.com/` scope (which cannot be
+ * published without a security assessment), while `gmail.send` is merely
+ * sensitive — so a published-but-unverified OAuth app keeps working and its
+ * refresh token does not expire after 7 days the way a Testing-mode token does.
+ *
  * When SMTP is not configured (typical local development) emails are logged
  * to the backend console instead of being sent, so every flow stays testable
  * without credentials. Callers receive `delivered: false` in that case.
@@ -25,10 +37,20 @@ export interface SendEmailInput {
 
 export interface SendEmailResult {
   delivered: boolean;
-  mode: "smtp" | "console";
+  mode: "smtp" | "gmail-api" | "console";
 }
 
 let transporter: Transporter | null = null;
+let cachedAccessToken: { value: string; expiresAt: number } | null = null;
+
+/** Gmail OAuth credentials, when a refresh token is configured. */
+function gmailOAuth(): { clientId: string; clientSecret: string; refreshToken: string } | null {
+  const clientId = process.env.GMAIL_CLIENT_ID;
+  const clientSecret = process.env.GMAIL_CLIENT_SECRET;
+  const refreshToken = process.env.GMAIL_REFRESH_TOKEN;
+  if (!clientId || !clientSecret || !refreshToken) return null;
+  return { clientId, clientSecret, refreshToken };
+}
 
 function getTransporter(): Transporter {
   if (!transporter) {
@@ -49,8 +71,97 @@ function getTransporter(): Transporter {
   return transporter;
 }
 
+/** Exchange the long-lived refresh token for a 1-hour access token. */
+async function getAccessToken(cfg: NonNullable<ReturnType<typeof gmailOAuth>>): Promise<string> {
+  if (cachedAccessToken && cachedAccessToken.expiresAt > Date.now() + 60_000) {
+    return cachedAccessToken.value;
+  }
+  const res = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: cfg.clientId,
+      client_secret: cfg.clientSecret,
+      refresh_token: cfg.refreshToken,
+      grant_type: "refresh_token"
+    })
+  });
+  const data = (await res.json()) as {
+    access_token?: string;
+    expires_in?: number;
+    error?: string;
+    error_description?: string;
+  };
+  if (!res.ok || !data.access_token) {
+    throw new Error(
+      `token refresh failed (${data.error || res.status}${data.error_description ? `: ${data.error_description}` : ""})`
+    );
+  }
+  cachedAccessToken = {
+    value: data.access_token,
+    expiresAt: Date.now() + (data.expires_in ?? 3600) * 1000
+  };
+  return cachedAccessToken.value;
+}
+
+/** Compile the message to raw RFC 822 and base64url-encode it for the API. */
+async function buildRawMessage(from: string, input: SendEmailInput): Promise<string> {
+  const compiler = nodemailer.createTransport({ streamTransport: true, buffer: true });
+  const compiled = await compiler.sendMail({
+    from,
+    to: input.to,
+    subject: input.subject,
+    text: input.text,
+    html: input.html
+  });
+  const raw: Buffer = Buffer.isBuffer(compiled.message)
+    ? compiled.message
+    : Buffer.from(String(compiled.message));
+  return raw.toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+/** Deliver through gmail.users.messages.send (needs only the gmail.send scope). */
+async function sendViaGmailApi(
+  cfg: NonNullable<ReturnType<typeof gmailOAuth>>,
+  from: string,
+  input: SendEmailInput
+): Promise<void> {
+  const accessToken = await getAccessToken(cfg);
+  const raw = await buildRawMessage(from, input);
+  const res = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ raw })
+  });
+  if (!res.ok) {
+    const detail = (await res.text()).replace(/\s+/g, " ").slice(0, 300);
+    throw new Error(`Gmail API ${res.status}: ${detail}`);
+  }
+}
+
+/**
+ * Reports which transport sendEmail() would use, without sending anything.
+ * Mirrors the decision order inside sendEmail(): Gmail API, then SMTP, then
+ * console fallback (no credentials, or no usable sender address).
+ */
+export function getEmailTransport(): { mode: SendEmailResult["mode"]; from: string | null } {
+  const gmail = gmailOAuth();
+  const from =
+    process.env.EMAIL_FROM ||
+    (process.env.SMTP_USER?.includes("@") ? process.env.SMTP_USER : undefined);
+
+  if (!from) return { mode: "console", from: null };
+  if (gmail) return { mode: "gmail-api", from };
+  if (process.env.SMTP_HOST) return { mode: "smtp", from };
+  return { mode: "console", from };
+}
+
 export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult> {
-  if (!process.env.SMTP_HOST) {
+  const gmail = gmailOAuth();
+  if (!process.env.SMTP_HOST && !gmail) {
     console.log(
       `[DEV EMAIL] SMTP not configured — set SMTP_HOST/SMTP_USER/SMTP_PASS in the backend .env to deliver for real.`
     );
@@ -74,6 +185,11 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
   }
 
   try {
+    if (gmail) {
+      await sendViaGmailApi(gmail, from, input);
+      console.log(`[EMAIL] Sent "${input.subject}" to ${input.to} from ${from} via Gmail API`);
+      return { delivered: true, mode: "gmail-api" };
+    }
     await getTransporter().sendMail({
       from,
       to: input.to,
@@ -156,15 +272,16 @@ If you did <strong>not</strong> make this change, reset your password immediatel
   return { subject, text, html };
 }
 
-/** Teacher invitation email with the single-use, 48-hour activation link. */
-export function renderTeacherInviteEmail(
+/** Account invitation email with the single-use, 48-hour password-setup link. */
+export function renderInviteEmail(
   name: string,
-  inviteUrl: string
+  inviteUrl: string,
+  roleLabel: "Teacher" | "Student"
 ): { subject: string; text: string; html: string } {
-  const subject = "You're invited to ShikshaSetu as a Teacher";
+  const subject = `You're invited to ShikshaSetu as a ${roleLabel}`;
   const text = `Hello ${name},
 
-You have been provisioned as a teacher on ShikshaSetu (Punjab Education Platform).
+You have been provisioned as a ${roleLabel.toLowerCase()} on ShikshaSetu (Punjab Education Platform).
 
 Activate your account and set your password here (valid for 48 hours):
 ${inviteUrl}
@@ -173,9 +290,9 @@ If you were not expecting this invitation, you can safely ignore this email.
 
 — ShikshaSetu`;
   const html = pageHtml(
-    "Activate your teacher account",
+    `Activate your ${roleLabel.toLowerCase()} account`,
     `<p>Hello <strong>${name}</strong>,</p>
-<p>You have been provisioned as a teacher on ShikshaSetu. Activate your account and choose your password using the button below (link valid for 48 hours):</p>
+<p>You have been provisioned as a ${roleLabel.toLowerCase()} on ShikshaSetu. Activate your account and choose your password using the button below (link valid for 48 hours):</p>
 <p style="text-align:center;margin:24px 0"><a href="${inviteUrl}" style="${buttonStyle}">Activate account</a></p>
 <p style="font-size:13px;color:#64748b">If the button does not work, copy this link into your browser:<br/><span style="font-family:monospace;word-break:break-all">${inviteUrl}</span></p>`
   );

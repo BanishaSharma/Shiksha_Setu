@@ -861,15 +861,22 @@ export async function findTeacherAssignedStudents(teacherId: number): Promise<im
       c.name AS "className",
       st.section,
       st.roll_number AS "rollNumber",
-      COUNT(qa.id)::integer AS "attemptCount",
-      ROUND(AVG((qa.score::numeric / NULLIF(qa.total_questions, 0)::numeric) * 100))::integer AS "averagePercentage"
+      COALESCE(att.attempt_count, 0)::integer AS "attemptCount",
+      att.average_percentage::integer AS "averagePercentage"
     FROM students st
     JOIN users u ON st.user_id = u.id
     JOIN classes c ON st.class_id = c.id
-    JOIN teacher_class_assignments tca ON tca.class_id = st.class_id AND tca.teacher_id = $1
-    LEFT JOIN quiz_attempts qa ON qa.student_id = st.id
+    LEFT JOIN LATERAL (
+      SELECT COUNT(*)::integer AS attempt_count,
+             ROUND(AVG((qa.score::numeric / NULLIF(qa.total_questions, 0)::numeric) * 100)) AS average_percentage
+      FROM quiz_attempts qa
+      WHERE qa.student_id = st.id
+    ) att ON TRUE
     WHERE u.is_active = true
-    GROUP BY st.id, st.user_id, u.name, u.email, st.class_id, c.name, st.section, st.roll_number
+      AND EXISTS (
+        SELECT 1 FROM teacher_class_assignments tca
+        WHERE tca.class_id = st.class_id AND tca.teacher_id = $1
+      )
     ORDER BY st.class_id, st.section, st.roll_number, u.name;
   `;
   const result = await query<import("../types/platform.types.js").TeacherAssignedStudent>(sql, [teacherId]);
@@ -1304,7 +1311,7 @@ export async function createVerificationToken(
   data: {
     userId: number;
     tokenHash: string;
-    tokenType: "student_verify" | "teacher_invite";
+    tokenType: "student_verify" | "teacher_invite" | "student_invite";
     expiresAt: Date;
   }
 ): Promise<number> {
@@ -1326,7 +1333,7 @@ export async function findVerificationTokenByHash(tokenHash: string): Promise<{
   id: number;
   userId: number;
   tokenHash: string;
-  tokenType: "student_verify" | "teacher_invite";
+  tokenType: "student_verify" | "teacher_invite" | "student_invite";
   expiresAt: Date;
   usedAt: Date | null;
 } | null> {
@@ -1345,7 +1352,7 @@ export async function findVerificationTokenByHash(tokenHash: string): Promise<{
     id: number;
     userId: number;
     tokenHash: string;
-    tokenType: "student_verify" | "teacher_invite";
+    tokenType: "student_verify" | "teacher_invite" | "student_invite";
     expiresAt: Date;
     usedAt: Date | null;
   }>(sql, [tokenHash]);

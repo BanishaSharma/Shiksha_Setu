@@ -1,11 +1,55 @@
 import { z } from "zod";
 
+/** Letters, spaces, dots, apostrophes and hyphens only — no digits or symbols. */
+const nameSchema = z
+  .string()
+  .trim()
+  .min(2, "Name must be at least 2 characters.")
+  .max(100, "Name must be at most 100 characters.")
+  .regex(
+    /^[A-Za-z][A-Za-z .'-]*$/,
+    "Name may only contain letters, spaces, dots, hyphens and apostrophes."
+  );
+
+const emailSchema = z
+  .string()
+  .trim()
+  .max(120, "Email must be at most 120 characters.")
+  .email("Valid email address is required.");
+
+/** Roll numbers in the school registry are numeric only. */
+const rollNumberSchema = z
+  .string()
+  .trim()
+  .min(1, "Roll number is required.")
+  .max(10, "Roll number must be at most 10 digits.")
+  .regex(/^\d+$/, "Roll number must contain digits only.");
+
+/** One letter per section, normalised to uppercase. */
+const sectionSchema = z
+  .string()
+  .trim()
+  .regex(/^[A-Za-z]$/, "Section must be a single letter, e.g. A.")
+  .transform((value) => value.toUpperCase());
+
+const employeeIdSchema = z
+  .string()
+  .trim()
+  .min(2, "Employee ID must be at least 2 characters.")
+  .max(20, "Employee ID must be at most 20 characters.")
+  .regex(/^[A-Za-z0-9-]+$/, "Employee ID may only contain letters, digits and hyphens.");
+
 export const createTeacherAccountSchema = z.object({
-  name: z.string().trim().min(2, "Name must be at least 2 characters."),
-  email: z.string().trim().email("Valid email address is required."),
+  name: nameSchema,
+  email: emailSchema,
   password: z.string().min(8, "Password must be at least 8 characters.").optional(),
-  employeeId: z.string().trim().min(2, "Employee ID must be at least 2 characters.").optional().nullable(),
-  qualification: z.string().optional().nullable(),
+  employeeId: employeeIdSchema.optional().nullable(),
+  qualification: z
+    .string()
+    .trim()
+    .max(100, "Qualification must be at most 100 characters.")
+    .optional()
+    .nullable(),
   assignments: z.array(z.object({
     classId: z.number().int().positive(),
     subjectId: z.number().int().positive()
@@ -13,18 +57,24 @@ export const createTeacherAccountSchema = z.object({
 });
 
 export const updateTeacherAccountSchema = z.object({
-  name: z.string().trim().min(2, "Name must be at least 2 characters.").optional(),
-  employeeId: z.string().trim().min(2, "Employee ID is required.").optional().nullable(),
-  qualification: z.string().optional().nullable()
+  name: nameSchema.optional(),
+  employeeId: employeeIdSchema.optional().nullable(),
+  qualification: z
+    .string()
+    .trim()
+    .max(100, "Qualification must be at most 100 characters.")
+    .optional()
+    .nullable()
 });
 
+// The student sets their own password from the emailed invite link, so no
+// password is accepted here.
 export const createStudentAccountSchema = z.object({
-  name: z.string().trim().min(2, "Name must be at least 2 characters."),
-  email: z.string().trim().email("Valid email address is required."),
-  password: z.string().min(8, "Password must be at least 8 characters."),
+  name: nameSchema,
+  email: emailSchema,
   classId: z.number().int().positive("Assigned Class ID is required."),
-  rollNumber: z.string().optional().nullable(),
-  section: z.string().default("A")
+  rollNumber: rollNumberSchema,
+  section: sectionSchema.default("A")
 });
 
 export const updateUserStatusSchema = z.object({
@@ -56,10 +106,10 @@ export const updateNameSchema = z.object({
 });
 
 export const updateStudentAccountSchema = z.object({
-  name: z.string().trim().min(2).optional(),
+  name: nameSchema.optional(),
   classId: z.number().int().positive().optional(),
-  rollNumber: z.string().optional().nullable(),
-  section: z.string().min(1).max(10).optional()
+  rollNumber: rollNumberSchema.optional(),
+  section: sectionSchema.optional()
 });
 
 export type CreateTeacherAccountInput = z.infer<typeof createTeacherAccountSchema>;

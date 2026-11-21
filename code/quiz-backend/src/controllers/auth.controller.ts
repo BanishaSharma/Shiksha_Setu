@@ -5,7 +5,7 @@ import {
   studentRegisterSchema,
   verifyEmailSchema,
   resendVerificationSchema,
-  acceptTeacherInviteSchema,
+  acceptInviteSchema,
   changePasswordSchema,
   forgotPasswordSchema,
   resetPasswordSchema,
@@ -69,11 +69,13 @@ export async function resendVerificationHandler(req: Request, res: Response): Pr
 }
 
 /**
- * POST /api/auth/teacher/accept-invite
+ * POST /api/auth/accept-invite
+ *
+ * Shared by teacher and student invitations: the token decides which kind it is.
  */
-export async function acceptTeacherInviteHandler(req: Request, res: Response): Promise<void> {
-  const input = acceptTeacherInviteSchema.parse(req.body);
-  const result = await authService.acceptTeacherInvite(input, req.ip);
+export async function acceptInviteHandler(req: Request, res: Response): Promise<void> {
+  const input = acceptInviteSchema.parse(req.body);
+  const result = await authService.acceptInvite(input, req.ip);
   sendSuccess(res, result);
 }
 

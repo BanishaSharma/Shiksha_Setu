@@ -1,16 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export default function AdminDashboard() {
   const { apiFetch, t } = useAuth();
-  const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState('stats'); // 'stats' | 'teachers' | 'students' | 'curriculum' | 'logs'
   const [stats, setStats] = useState(null);
   const [teachers, setTeachers] = useState([]);
   const [students, setStudents] = useState([]);
+  const [studentSearch, setStudentSearch] = useState('');
   const [classesList, setClassesList] = useState([]);
   const [auditLogs, setAuditLogs] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -49,7 +48,6 @@ export default function AdminDashboard() {
   const [newStudent, setNewStudent] = useState({
     name: '',
     email: '',
-    password: 'Password@123',
     classId: 1,
     rollNumber: '',
     section: 'A'
@@ -392,8 +390,27 @@ export default function AdminDashboard() {
       const json = await res.json();
       if (json.success) {
         setShowStudentModal(false);
-        setNewStudent({ name: '', email: '', password: 'Password@123', classId: 1, rollNumber: '', section: 'A' });
-        setStatusMessage('Student provisioned successfully');
+        setNewStudent({
+          name: '',
+          email: '',
+          classId: classesList[0]?.id ?? 1,
+          rollNumber: '',
+          section: 'A'
+        });
+        setCreatedTeacherInvite({
+          email: newStudent.email,
+          name: newStudent.name,
+          inviteToken: json.data.inviteToken,
+          inviteUrl: json.data.inviteUrl,
+          inviteEmailSent: json.data.inviteEmailSent
+        });
+        setTokenCopied(false);
+        setShowInviteModal(true);
+        setStatusMessage(
+          json.data.inviteEmailSent
+            ? `Student provisioned — password setup email sent to ${newStudent.email}`
+            : `Student provisioned in Invited status for ${newStudent.email}`
+        );
         loadData();
       } else {
         alert(json.error || 'Failed to create student');
@@ -522,17 +539,27 @@ export default function AdminDashboard() {
     }
   };
 
-  // Top-left back button: steps up the curriculum drill-down, returns to the Stats tab, then the page
+  // Student directory search: matches name, email, roll number, section or class.
+  const studentQuery = studentSearch.trim().toLowerCase();
+  const visibleStudents = studentQuery
+    ? students.filter((student) =>
+        [student.name, student.email, student.rollNumber, student.section, student.className].some(
+          (field) => field?.toString().toLowerCase().includes(studentQuery)
+        )
+      )
+    : students;
+
+  // Top-left back button: steps up the curriculum drill-down, then back to the Stats tab.
+  // At the top level there is nothing in-app to go back to — the sign-in screen is replaced
+  // in history on login — so the button is not rendered at all on Stats.
   const canStepBack = activeTab !== 'stats';
   const handleBack = () => {
+    if (!canStepBack) return;
     if (activeTab === 'curriculum') {
       if (curriculumSubjectId != null) return setCurriculumSubjectId(null);
       if (curriculumClassId != null) return setCurriculumClassId(null);
-      return setActiveTab('stats');
     }
-    if (activeTab !== 'stats') return setActiveTab('stats');
-    if (window.history.length > 1) navigate(-1);
-    else navigate('/');
+    setActiveTab('stats');
   };
 
   return (
@@ -543,15 +570,17 @@ export default function AdminDashboard() {
         {/* Top Banner */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
           <div className="flex items-start gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={handleBack}
-              aria-label={canStepBack ? 'Go back one level' : 'Go back'}
-              title={canStepBack ? 'Back to previous level' : 'Back'}
-              className="mt-0.5 shrink-0 h-10 w-10 rounded-xl bg-white border border-slate-200 shadow-xs text-slate-600 hover:text-slate-900 hover:border-purple-400 hover:shadow-sm transition flex items-center justify-center text-lg font-black"
-            >
-              ←
-            </button>
+            {canStepBack && (
+              <button
+                type="button"
+                onClick={handleBack}
+                aria-label="Go back one level"
+                title="Back to previous level"
+                className="mt-0.5 shrink-0 h-10 w-10 rounded-xl bg-white border border-slate-200 shadow-xs text-slate-600 hover:text-slate-900 hover:border-purple-400 hover:shadow-sm transition flex items-center justify-center text-lg font-black"
+              >
+                ←
+              </button>
+            )}
 
             <div className="min-w-0">
               <h2 className="text-2xl font-black text-slate-900 tracking-tight">
@@ -808,17 +837,50 @@ export default function AdminDashboard() {
         {/* TAB 3: STUDENTS DIRECTORY */}
         {activeTab === 'students' && (
           <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
-            <div className="p-6 border-b border-slate-100 flex justify-between items-center">
+            <div className="p-6 border-b border-slate-100 flex flex-wrap gap-3 justify-between items-center">
               <div>
                 <h3 className="font-bold text-slate-900 text-sm">{t('enrolledStudents')}</h3>
                 <p className="text-xs text-slate-400">{t('enrolledStudentsDesc')}</p>
               </div>
-              <button
-                onClick={() => setShowStudentModal(true)}
-                className="px-4 py-2 bg-purple-600 text-white text-xs font-bold rounded-xl hover:bg-purple-700 transition"
-              >
-                + {t('addStudent')}
-              </button>
+              <div className="flex items-center gap-2">
+                <div className="relative">
+                  <svg
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  <input
+                    type="search"
+                    value={studentSearch}
+                    onChange={(e) => setStudentSearch(e.target.value)}
+                    placeholder={t('searchStudents')}
+                    aria-label={t('searchStudents')}
+                    className="w-48 sm:w-64 pl-8 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  />
+                </div>
+                {studentSearch && (
+                  <button
+                    type="button"
+                    onClick={() => setStudentSearch('')}
+                    className="px-2.5 py-2 text-[11px] font-semibold text-slate-500 hover:text-slate-800"
+                  >
+                    {t('clearSearch')}
+                  </button>
+                )}
+                <button
+                  onClick={() => setShowStudentModal(true)}
+                  className="px-4 py-2 bg-purple-600 text-white text-xs font-bold rounded-xl hover:bg-purple-700 transition"
+                >
+                  + {t('addStudent')}
+                </button>
+              </div>
             </div>
 
             <div className="overflow-x-auto">
@@ -834,7 +896,7 @@ export default function AdminDashboard() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {students.map((student) => (
+                  {visibleStudents.map((student) => (
                     <tr key={student.id} className="hover:bg-slate-50/60">
                       <td className="px-6 py-4">
                         <div className="font-bold text-slate-900">{student.name}</div>
@@ -850,15 +912,21 @@ export default function AdminDashboard() {
                         {student.section || 'A'}
                       </td>
                       <td className="px-6 py-4">
-                        <span
-                          className={`px-2 py-1 rounded-full text-[10px] font-bold ${
-                            student.isActive
-                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                              : 'bg-red-50 text-red-700 border border-red-200'
-                          }`}
-                        >
-                          {student.isActive ? t('active') : t('inactive')}
-                        </span>
+                        {student.status === 'invited' ? (
+                          <span className="px-2 py-1 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                            ✉️ Invited
+                          </span>
+                        ) : (
+                          <span
+                            className={`px-2 py-1 rounded-full text-[10px] font-bold ${
+                              student.isActive
+                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                : 'bg-red-50 text-red-700 border border-red-200'
+                            }`}
+                          >
+                            {student.isActive ? t('active') : t('inactive')}
+                          </span>
+                        )}
                       </td>
                       <td className="px-6 py-4 text-right space-x-1.5">
                         <button
@@ -889,6 +957,13 @@ export default function AdminDashboard() {
                       </td>
                     </tr>
                   ))}
+                  {visibleStudents.length === 0 && (
+                    <tr>
+                      <td colSpan={6} className="px-6 py-10 text-center text-slate-400">
+                        {t('noStudentsMatch')}
+                      </td>
+                    </tr>
+                  )}
                 </tbody>
               </table>
             </div>
@@ -1056,10 +1131,16 @@ export default function AdminDashboard() {
             </p>
             <form onSubmit={handleCreateTeacher} className="space-y-3 text-xs">
               <div>
-                <label className="font-bold text-slate-600 block mb-1">{t('fullName')}</label>
+                <label className="font-bold text-slate-600 block mb-1">
+                  {t('fullName')} <span className="text-rose-500" aria-hidden="true">*</span>
+                </label>
                 <input
                   type="text"
                   required
+                  minLength={2}
+                  maxLength={100}
+                  pattern="[A-Za-z][A-Za-z .'-]*"
+                  title="Letters, spaces, dots, hyphens and apostrophes only"
                   value={newTeacher.name}
                   onChange={(e) => setNewTeacher({ ...newTeacher, name: e.target.value })}
                   placeholder="e.g. Jaswinder Kaur"
@@ -1067,10 +1148,13 @@ export default function AdminDashboard() {
                 />
               </div>
               <div>
-                <label className="font-bold text-slate-600 block mb-1">{t('officialEmail')}</label>
+                <label className="font-bold text-slate-600 block mb-1">
+                  {t('officialEmail')} <span className="text-rose-500" aria-hidden="true">*</span>
+                </label>
                 <input
                   type="email"
                   required
+                  maxLength={120}
                   value={newTeacher.email}
                   onChange={(e) => setNewTeacher({ ...newTeacher, email: e.target.value })}
                   placeholder="e.g. jaswinder.math@punjab.gov.in"
@@ -1082,8 +1166,14 @@ export default function AdminDashboard() {
                   <label className="font-bold text-slate-600 block mb-1">Employee ID (optional)</label>
                   <input
                     type="text"
+                    minLength={2}
+                    maxLength={20}
+                    pattern="[A-Za-z0-9-]{2,20}"
+                    title="Letters, digits and hyphens only, 2-20 characters"
                     value={newTeacher.employeeId}
-                    onChange={(e) => setNewTeacher({ ...newTeacher, employeeId: e.target.value })}
+                    onChange={(e) =>
+                      setNewTeacher({ ...newTeacher, employeeId: e.target.value.replace(/[^A-Za-z0-9-]/g, '').toUpperCase().slice(0, 20) })
+                    }
                     placeholder="PUN-T-2026 or leave blank"
                     className="w-full p-2.5 border border-slate-200 rounded-xl"
                   />
@@ -1092,6 +1182,7 @@ export default function AdminDashboard() {
                   <label className="font-bold text-slate-600 block mb-1">Qualification</label>
                   <input
                     type="text"
+                    maxLength={100}
                     value={newTeacher.qualification}
                     onChange={(e) => setNewTeacher({ ...newTeacher, qualification: e.target.value })}
                     className="w-full p-2.5 border border-slate-200 rounded-xl"
@@ -1099,7 +1190,9 @@ export default function AdminDashboard() {
                 </div>
               </div>
               <div className="border-t border-slate-100 pt-3">
-                <label className="font-bold text-slate-600 block mb-1">Classes & Subjects Taught</label>
+                <label className="font-bold text-slate-600 block mb-1">
+                  Classes & Subjects Taught <span className="text-rose-500" aria-hidden="true">*</span>
+                </label>
                 <p className="text-[11px] text-slate-400 mb-2">
                   Select the classes this teacher is invited for, then tick every subject they will take (multiple allowed).
                 </p>
@@ -1195,7 +1288,7 @@ export default function AdminDashboard() {
           <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 text-xs">
             <h3 className="text-base font-bold text-slate-900 mb-1">✉️ {t('teacherInviteTokenTitle')}</h3>
             <p className="text-slate-500 mb-4">
-              Teacher <span className="font-bold">{createdTeacherInvite.name}</span> ({createdTeacherInvite.email}) invitation token:
+              Invitation for <span className="font-bold">{createdTeacherInvite.name}</span> ({createdTeacherInvite.email}):
             </p>
 
             {createdTeacherInvite.inviteEmailSent ? (
@@ -1349,10 +1442,16 @@ export default function AdminDashboard() {
             <p className="text-xs text-slate-400 mb-4">Enroll a student into Class 8, 9, or 10</p>
             <form onSubmit={handleCreateStudent} className="space-y-3 text-xs">
               <div>
-                <label className="font-bold text-slate-600 block mb-1">{t('fullName')}</label>
+                <label className="font-bold text-slate-600 block mb-1">
+                  {t('fullName')} <span className="text-rose-500" aria-hidden="true">*</span>
+                </label>
                 <input
                   type="text"
                   required
+                  minLength={2}
+                  maxLength={100}
+                  pattern="[A-Za-z][A-Za-z .'-]*"
+                  title="Letters, spaces, dots, hyphens and apostrophes only"
                   value={newStudent.name}
                   onChange={(e) => setNewStudent({ ...newStudent, name: e.target.value })}
                   placeholder="e.g. Amanpreet Singh"
@@ -1360,30 +1459,27 @@ export default function AdminDashboard() {
                 />
               </div>
               <div>
-                <label className="font-bold text-slate-600 block mb-1">Student Email</label>
+                <label className="font-bold text-slate-600 block mb-1">
+                  Student Email <span className="text-rose-500" aria-hidden="true">*</span>
+                </label>
                 <input
                   type="email"
                   required
+                  maxLength={120}
                   value={newStudent.email}
                   onChange={(e) => setNewStudent({ ...newStudent, email: e.target.value })}
                   placeholder="e.g. amanpreet.class8@punjab.gov.in"
                   className="w-full p-2.5 border border-slate-200 rounded-xl"
                 />
               </div>
-              <div>
-                <label className="font-bold text-slate-600 block mb-1">Initial Password (min 8 characters)</label>
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  value={newStudent.password}
-                  onChange={(e) => setNewStudent({ ...newStudent, password: e.target.value })}
-                  className="w-full p-2.5 border border-slate-200 rounded-xl"
-                />
-              </div>
+              <p className="text-[11px] text-blue-800 bg-blue-50 border border-blue-100 rounded-xl p-2.5 leading-relaxed">
+                The student sets their own password: a single-use setup link is emailed to this address.
+              </p>
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="font-bold text-slate-600 block mb-1">Enrolled Class</label>
+                  <label className="font-bold text-slate-600 block mb-1">
+                    Enrolled Class <span className="text-rose-500" aria-hidden="true">*</span>
+                  </label>
                   <select
                     value={newStudent.classId}
                     onChange={(e) => setNewStudent({ ...newStudent, classId: Number(e.target.value) })}
@@ -1395,21 +1491,38 @@ export default function AdminDashboard() {
                   </select>
                 </div>
                 <div>
-                  <label className="font-bold text-slate-600 block mb-1">Roll No</label>
+                  <label className="font-bold text-slate-600 block mb-1">
+                    Roll No <span className="text-rose-500" aria-hidden="true">*</span>
+                  </label>
                   <input
                     type="text"
+                    required
+                    inputMode="numeric"
+                    pattern="[0-9]{1,10}"
+                    maxLength={10}
+                    title="Digits only, up to 10 digits"
                     value={newStudent.rollNumber}
-                    onChange={(e) => setNewStudent({ ...newStudent, rollNumber: e.target.value })}
+                    onChange={(e) =>
+                      setNewStudent({ ...newStudent, rollNumber: e.target.value.replace(/\D/g, '').slice(0, 10) })
+                    }
                     placeholder="101"
                     className="w-full p-2.5 border border-slate-200 rounded-xl"
                   />
                 </div>
                 <div>
-                  <label className="font-bold text-slate-600 block mb-1">Section</label>
+                  <label className="font-bold text-slate-600 block mb-1">
+                    Section <span className="text-rose-500" aria-hidden="true">*</span>
+                  </label>
                   <input
                     type="text"
+                    required
+                    maxLength={1}
+                    pattern="[A-Za-z]"
+                    title="A single letter, e.g. A"
                     value={newStudent.section}
-                    onChange={(e) => setNewStudent({ ...newStudent, section: e.target.value })}
+                    onChange={(e) =>
+                      setNewStudent({ ...newStudent, section: e.target.value.replace(/[^A-Za-z]/g, '').slice(0, 1).toUpperCase() })
+                    }
                     placeholder="A"
                     className="w-full p-2.5 border border-slate-200 rounded-xl"
                   />

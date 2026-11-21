@@ -9,7 +9,7 @@ import {
   registerStudentHandler,
   verifyEmailHandler,
   resendVerificationHandler,
-  acceptTeacherInviteHandler,
+  acceptInviteHandler,
   changePasswordHandler,
   forgotPasswordHandler,
   resetPasswordHandler,
@@ -71,8 +71,10 @@ router.post("/register/student", authLimiter, asyncHandler(registerStudentHandle
 router.post("/verify-email", asyncHandler(verifyEmailHandler));
 router.post("/resend-verification", authLimiter, asyncHandler(resendVerificationHandler));
 
-// Teacher Invitation Acceptance
-router.post("/teacher/accept-invite", authLimiter, asyncHandler(acceptTeacherInviteHandler));
+// Teacher & student invitation acceptance (the token decides which one it is).
+// The /teacher prefix is kept so links sent before this change still work.
+router.post("/accept-invite", authLimiter, asyncHandler(acceptInviteHandler));
+router.post("/teacher/accept-invite", authLimiter, asyncHandler(acceptInviteHandler));
 
 // Password Management Endpoints
 router.post("/change-password", asyncHandler(requireAuth), asyncHandler(changePasswordHandler));

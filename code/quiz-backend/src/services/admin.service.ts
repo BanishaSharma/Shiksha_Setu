@@ -32,7 +32,7 @@ import { getClient } from "../db/index.js";
 import { hashPassword } from "../utils/password.js";
 import { generateSecureToken, hashToken } from "../utils/token.js";
 import { logAuditAction } from "./audit.service.js";
-import { sendEmail, renderTeacherInviteEmail } from "./email.service.js";
+import { sendEmail, renderInviteEmail } from "./email.service.js";
 import { AppError } from "../middleware/errorHandler.js";
 import type {
   CreateTeacherAccountInput,
@@ -139,7 +139,11 @@ export async function createTeacherAccount(
     const frontendUrl = (process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/+$/, "");
     const { delivered } = await sendEmail({
       to: input.email.trim().toLowerCase(),
-      ...renderTeacherInviteEmail(input.name.trim(), `${frontendUrl}/accept-invite?token=${rawInviteToken}`)
+      ...renderInviteEmail(
+        input.name.trim(),
+        `${frontendUrl}/accept-invite?token=${rawInviteToken}`,
+        "Teacher"
+      )
     });
 
     return {
@@ -266,7 +270,11 @@ export async function resendTeacherInvite(
   const frontendUrl = (process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/+$/, "");
   const { delivered } = await sendEmail({
     to: teacher.email,
-    ...renderTeacherInviteEmail(teacher.name, `${frontendUrl}/accept-invite?token=${rawInviteToken}`)
+    ...renderInviteEmail(
+      teacher.name,
+      `${frontendUrl}/accept-invite?token=${rawInviteToken}`,
+      "Teacher"
+    )
   });
 
   return {
@@ -310,20 +318,33 @@ export async function getAllStudents(): Promise<AdminStudentItem[]> {
   return await findAllStudents();
 }
 
+export interface CreateStudentResult {
+  userId: number;
+  studentId: number;
+  status: "invited";
+  inviteToken: string;
+  inviteUrl: string;
+  inviteEmailSent: boolean;
+}
+
 /**
  * Create an admin-authorized student account tied to a specific class.
+ * The student starts INVITED and sets their own password from the emailed
+ * single-use link, so no password is ever chosen by the administrator.
  */
 export async function createStudentAccount(
   input: CreateStudentAccountInput,
   adminUserId?: number,
   ipAddress?: string
-): Promise<{ userId: number; studentId: number }> {
+): Promise<CreateStudentResult> {
   const existing = await findUserByEmail(input.email);
   if (existing) {
     throw new AppError(`A user with email '${input.email}' already exists.`, 400);
   }
 
-  const passwordHash = await hashPassword(input.password);
+  // Throwaway hash: nobody knows this value, and it is replaced when the
+  // student accepts the invitation.
+  const passwordHash = await hashPassword(generateSecureToken());
   const client = await getClient();
 
   try {
@@ -334,29 +355,57 @@ export async function createStudentAccount(
       email: input.email.trim().toLowerCase(),
       passwordHash,
       role: "student",
-      isActive: true,
-      status: "active"
+      isActive: false,
+      status: "invited"
     });
 
     const studentId = await createStudentProfile(client, {
       userId,
       classId: input.classId,
-      rollNumber: input.rollNumber?.trim() ?? null,
-      section: input.section?.trim() || "A"
+      rollNumber: input.rollNumber.trim(),
+      section: input.section
+    });
+
+    const rawInviteToken = generateSecureToken();
+    const tokenHash = hashToken(rawInviteToken);
+    const expiresAt = new Date(Date.now() + 48 * 60 * 60 * 1000); // 48 hours
+
+    await createVerificationToken(client, {
+      userId,
+      tokenHash,
+      tokenType: "student_invite",
+      expiresAt
     });
 
     await client.query("COMMIT;");
 
     await logAuditAction({
       userId: adminUserId ?? null,
-      action: "ADMIN_CREATE_STUDENT",
+      action: "ADMIN_PROVISION_STUDENT_INVITED",
       resourceType: "student",
       resourceId: studentId,
-      details: { email: input.email, classId: input.classId },
+      details: { email: input.email, classId: input.classId, rollNumber: input.rollNumber },
       ipAddress
     });
 
-    return { userId, studentId };
+    const frontendUrl = (process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/+$/, "");
+    const { delivered } = await sendEmail({
+      to: input.email.trim().toLowerCase(),
+      ...renderInviteEmail(
+        input.name.trim(),
+        `${frontendUrl}/accept-invite?token=${rawInviteToken}`,
+        "Student"
+      )
+    });
+
+    return {
+      userId,
+      studentId,
+      status: "invited",
+      inviteToken: rawInviteToken,
+      inviteUrl: `/accept-invite?token=${rawInviteToken}`,
+      inviteEmailSent: delivered
+    };
   } catch (err) {
     await client.query("ROLLBACK;");
     throw err;

@@ -1,10 +1,55 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+
+/** Landing route for a signed-in role. */
+const homeForRole = (role) =>
+  role === 'admin' ? '/admin' : role === 'teacher' ? '/teacher' : '/student';
+
+/** Eye / eye-off button that sits inside a password field. */
+function PasswordVisibilityToggle({ visible, onToggle, label }) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={label}
+      aria-pressed={visible}
+      title={label}
+      className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-xl text-slate-400 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        strokeWidth={1.8}
+        stroke="currentColor"
+        className="w-[18px] h-[18px]"
+        aria-hidden="true"
+      >
+        {visible ? (
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"
+          />
+        ) : (
+          <>
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"
+            />
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </>
+        )}
+      </svg>
+    </button>
+  );
+}
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const { login, language, changeLanguage, t } = useAuth();
+  const { login, language, changeLanguage, t, user, loading } = useAuth();
 
   // Mode: 'login' | 'register_student' | 'verify_email' | 'accept_invite' | 'forgot_password' | 'reset_password'
   // Deep links from emails land directly on the right flow with the token prefilled
@@ -21,12 +66,14 @@ export default function LoginPage() {
   // Login form state
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [selectedRole, setSelectedRole] = useState('student');
 
   // Student registration state
   const [regName, setRegName] = useState('');
   const [regEmail, setRegEmail] = useState('');
   const [regPassword, setRegPassword] = useState('');
+  const [showRegPassword, setShowRegPassword] = useState(false);
   const [regClassId, setRegClassId] = useState(2);
   const [regRollNumber, setRegRollNumber] = useState('');
   const [regSection, setRegSection] = useState('A');
@@ -34,13 +81,15 @@ export default function LoginPage() {
   // Token operations state
   const [tokenInput, setTokenInput] = useState(initialToken);
   const [newPasswordInput, setNewPasswordInput] = useState('');
+  const [showInvitePassword, setShowInvitePassword] = useState(false);
   const [resendEmailInput, setResendEmailInput] = useState('');
 
   // Forgotten-password flow
   const [forgotEmail, setForgotEmail] = useState('');
   const [forgotSent, setForgotSent] = useState(false);
   const [confirmPasswordInput, setConfirmPasswordInput] = useState('');
-  const [showPasswords, setShowPasswords] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   // 'idle' | 'checking' | 'ready' | 'invalid' | 'used' | 'expired' | 'inactive' | 'error'
   const [resetTokenState, setResetTokenState] = useState({
     status: initialToken ? 'checking' : 'idle',
@@ -79,6 +128,16 @@ export default function LoginPage() {
     };
   }, []);
 
+  // A signed-in user must never be parked on the sign-in screen. Pressing the
+  // browser Back button (or reopening "/") would otherwise show the login form
+  // again, where a student session could try to sign in as another account.
+  useEffect(() => {
+    if (loading || !user || initialToken) return;
+    if (mode === 'login' || mode === 'register_student') {
+      navigate(homeForRole(user.role), { replace: true });
+    }
+  }, [loading, user, mode, initialToken, navigate]);
+
   const clearMessages = () => {
     setErrorMsg('');
     setSuccessMsg('');
@@ -93,17 +152,14 @@ export default function LoginPage() {
   const handleLogin = async (e) => {
     e.preventDefault();
     clearMessages();
+    setShowPassword(false);
     setIsLoading(true);
 
     try {
       const user = await login(email, password);
-      if (user.role === 'admin') {
-        navigate('/admin');
-      } else if (user.role === 'teacher') {
-        navigate('/teacher');
-      } else {
-        navigate('/student');
-      }
+      // replace: the signed-out screen leaves the history stack, so Back cannot
+      // return to it once the session is open.
+      navigate(homeForRole(user.role), { replace: true });
     } catch (err) {
       setErrorMsg(err.message || t('invalidCreds'));
     } finally {
@@ -115,6 +171,7 @@ export default function LoginPage() {
   const handleRegisterStudent = async (e) => {
     e.preventDefault();
     clearMessages();
+    setShowRegPassword(false);
     setIsLoading(true);
 
     try {
@@ -166,7 +223,7 @@ export default function LoginPage() {
       if (regEmail && regPassword) {
         // Auto-login with the freshly registered credentials
         const user = await login(regEmail, regPassword);
-        navigate('/student');
+        navigate(homeForRole(user.role), { replace: true });
       } else {
         setEmail(regEmail || '');
         setMode('login');
@@ -205,14 +262,14 @@ export default function LoginPage() {
     }
   };
 
-  // Accept Teacher Invitation
+  // Accept Invitation (teacher or student)
   const handleAcceptInvite = async (e) => {
     e.preventDefault();
     clearMessages();
     setIsLoading(true);
 
     try {
-      const res = await fetch('/api/auth/teacher/accept-invite', {
+      const res = await fetch('/api/auth/accept-invite', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -229,6 +286,7 @@ export default function LoginPage() {
       setMode('login');
       setTokenInput('');
       setNewPasswordInput('');
+      setShowInvitePassword(false);
       window.history.replaceState({}, '', '/');
     } catch (err) {
       setErrorMsg(err.message);
@@ -284,6 +342,8 @@ export default function LoginPage() {
   const handleResetPassword = async (e) => {
     e.preventDefault();
     clearMessages();
+    setShowNewPassword(false);
+    setShowConfirmPassword(false);
 
     if (resetTokenState.status !== 'ready' || !tokenInput) {
       setResetTokenState({ status: 'invalid', email: resetTokenState.email || '' });
@@ -386,7 +446,7 @@ export default function LoginPage() {
               {mode === 'login' && t('login')}
               {mode === 'register_student' && t('studentRegistration')}
               {mode === 'verify_email' && t('verifyEmail')}
-              {mode === 'accept_invite' && t('activateTeacher')}
+              {mode === 'accept_invite' && t('activateAccount')}
               {mode === 'forgot_password' && t('forgotPasswordTitle')}
               {mode === 'reset_password' && t('setNewPassword')}
             </h2>
@@ -394,7 +454,7 @@ export default function LoginPage() {
               {mode === 'login' && t('signInPrompt')}
               {mode === 'register_student' && 'Create your student account with personal or school email'}
               {mode === 'verify_email' && 'Enter the verification token received during registration'}
-              {mode === 'accept_invite' && 'Enter your administrative invitation token and choose a password'}
+              {mode === 'accept_invite' && 'Enter your invitation token and choose a password'}
               {mode === 'forgot_password' && t('forgotPasswordPrompt')}
               {mode === 'reset_password' && t('resetPasswordPrompt')}
             </p>
@@ -482,14 +542,22 @@ export default function LoginPage() {
                       {t('forgotPassword')}
                     </button>
                   </div>
-                  <input
-                    type="password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition bg-slate-50/50"
-                  />
+                  <div className="relative">
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      required
+                      autoComplete="current-password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className="w-full pl-3.5 pr-11 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition bg-slate-50/50"
+                    />
+                    <PasswordVisibilityToggle
+                      visible={showPassword}
+                      onToggle={() => setShowPassword((visible) => !visible)}
+                      label={showPassword ? t('hidePassword') : t('showPassword')}
+                    />
+                  </div>
                 </div>
 
                 <button
@@ -589,16 +657,24 @@ export default function LoginPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Password (min 8 characters)</label>
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  value={regPassword}
-                  onChange={(e) => setRegPassword(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/50"
-                />
+                <label className="block font-bold text-slate-700 mb-1">Set Password (min 8 characters)</label>
+                <div className="relative">
+                  <input
+                    type={showRegPassword ? 'text' : 'password'}
+                    required
+                    minLength={8}
+                    autoComplete="new-password"
+                    value={regPassword}
+                    onChange={(e) => setRegPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className="w-full pl-3 pr-11 py-2 rounded-xl border border-slate-200 bg-slate-50/50"
+                  />
+                  <PasswordVisibilityToggle
+                    visible={showRegPassword}
+                    onToggle={() => setShowRegPassword((visible) => !visible)}
+                    label={showRegPassword ? t('hidePassword') : t('showPassword')}
+                  />
+                </div>
               </div>
 
               <button
@@ -676,7 +752,7 @@ export default function LoginPage() {
             </form>
           )}
 
-          {/* 4. ACCEPT TEACHER INVITATION FORM */}
+          {/* 4. ACCEPT INVITATION FORM (teacher or student) */}
           {mode === 'accept_invite' && (
             <form onSubmit={handleAcceptInvite} className="space-y-3 text-xs">
               <div>
@@ -692,16 +768,25 @@ export default function LoginPage() {
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Set Account Password (min 8 characters)</label>
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  value={newPasswordInput}
-                  onChange={(e) => setNewPasswordInput(e.target.value)}
-                  placeholder="••••••••"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/50"
-                />
+                <label className="block font-bold text-slate-700 mb-1">Set Password (min 8 characters)</label>
+                <div className="relative">
+                  <input
+                    type={showInvitePassword ? 'text' : 'password'}
+                    required
+                    minLength={8}
+                    maxLength={72}
+                    autoComplete="new-password"
+                    value={newPasswordInput}
+                    onChange={(e) => setNewPasswordInput(e.target.value)}
+                    placeholder="••••••••"
+                    className="w-full pl-3 pr-11 py-2 rounded-xl border border-slate-200 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  />
+                  <PasswordVisibilityToggle
+                    visible={showInvitePassword}
+                    onToggle={() => setShowInvitePassword((visible) => !visible)}
+                    label={showInvitePassword ? t('hidePassword') : t('showPassword')}
+                  />
+                </div>
               </div>
 
               <button
@@ -709,7 +794,7 @@ export default function LoginPage() {
                 disabled={isLoading}
                 className="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl shadow-md transition cursor-pointer disabled:opacity-50 mt-2"
               >
-                {isLoading ? 'Activating...' : 'Activate Teacher Account'}
+                {isLoading ? 'Activating...' : 'Activate Account'}
               </button>
 
               <div className="text-center pt-2">
@@ -856,50 +941,54 @@ export default function LoginPage() {
 
                   <div>
                     <label className="block font-bold text-slate-700 mb-1">{t('newPasswordLabel')}</label>
-                    <input
-                      type={showPasswords ? 'text' : 'password'}
-                      required
-                      minLength={8}
-                      maxLength={72}
-                      autoComplete="new-password"
-                      value={newPasswordInput}
-                      onChange={(e) => setNewPasswordInput(e.target.value)}
-                      placeholder="••••••••"
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    />
+                    <div className="relative">
+                      <input
+                        type={showNewPassword ? 'text' : 'password'}
+                        required
+                        minLength={8}
+                        maxLength={72}
+                        autoComplete="new-password"
+                        value={newPasswordInput}
+                        onChange={(e) => setNewPasswordInput(e.target.value)}
+                        placeholder="••••••••"
+                        className="w-full pl-3 pr-11 py-2 rounded-xl border border-slate-200 bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      />
+                      <PasswordVisibilityToggle
+                        visible={showNewPassword}
+                        onToggle={() => setShowNewPassword((visible) => !visible)}
+                        label={showNewPassword ? t('hidePassword') : t('showPassword')}
+                      />
+                    </div>
                   </div>
 
                   <div>
                     <label className="block font-bold text-slate-700 mb-1">{t('confirmPasswordLabel')}</label>
-                    <input
-                      type={showPasswords ? 'text' : 'password'}
-                      required
-                      minLength={8}
-                      maxLength={72}
-                      autoComplete="new-password"
-                      value={confirmPasswordInput}
-                      onChange={(e) => setConfirmPasswordInput(e.target.value)}
-                      placeholder="••••••••"
-                      className={`w-full px-3 py-2 rounded-xl border bg-slate-50/50 focus:outline-none focus:ring-2 focus:border-transparent ${
-                        confirmPasswordInput && confirmPasswordInput !== newPasswordInput
-                          ? 'border-red-300 focus:ring-red-400'
-                          : 'border-slate-200 focus:ring-blue-500'
-                      }`}
-                    />
+                    <div className="relative">
+                      <input
+                        type={showConfirmPassword ? 'text' : 'password'}
+                        required
+                        minLength={8}
+                        maxLength={72}
+                        autoComplete="new-password"
+                        value={confirmPasswordInput}
+                        onChange={(e) => setConfirmPasswordInput(e.target.value)}
+                        placeholder="••••••••"
+                        className={`w-full pl-3 pr-11 py-2 rounded-xl border bg-slate-50/50 focus:outline-none focus:ring-2 focus:border-transparent ${
+                          confirmPasswordInput && confirmPasswordInput !== newPasswordInput
+                            ? 'border-red-300 focus:ring-red-400'
+                            : 'border-slate-200 focus:ring-blue-500'
+                        }`}
+                      />
+                      <PasswordVisibilityToggle
+                        visible={showConfirmPassword}
+                        onToggle={() => setShowConfirmPassword((visible) => !visible)}
+                        label={showConfirmPassword ? t('hidePassword') : t('showPassword')}
+                      />
+                    </div>
                     {confirmPasswordInput && confirmPasswordInput !== newPasswordInput && (
                       <span className="block text-[10px] text-red-600 mt-1">{t('passwordsDontMatch')}</span>
                     )}
                   </div>
-
-                  <label className="flex items-center space-x-2 text-[11px] text-slate-500 select-none cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={showPasswords}
-                      onChange={(e) => setShowPasswords(e.target.checked)}
-                      className="rounded border-slate-300"
-                    />
-                    <span>{showPasswords ? t('hidePassword') : t('showPassword')}</span>
-                  </label>
 
                   <p className="text-[10px] text-slate-400">{t('passwordRule')}</p>
 
@@ -930,7 +1019,10 @@ export default function LoginPage() {
 
       {/* Footer */}
       <footer className="text-center py-4 text-xs text-slate-400">
-        ShikshaSetu • Government of Punjab Department of School Education
+        <div>ShikshaSetu • Government of Punjab Department of School Education</div>
+        <Link to="/privacy" className="inline-block mt-1 text-slate-500 hover:text-blue-600 hover:underline font-semibold">
+          Privacy Policy
+        </Link>
       </footer>
     </div>
   );
