@@ -39,7 +39,9 @@ export const studentRegisterSchema = z.object({
   rollNumber: z.string().trim().max(50).optional().nullable(),
   section: z.string().trim().max(10).default("A").optional(),
   phone: z.string().trim().max(20).optional().nullable(),
-  password: passwordSchema
+  // Ignored: a self-registering student chooses their password from the
+  // emailed activation link, exactly like an admin-provisioned account.
+  password: passwordSchema.optional()
 });
 
 export const verifyEmailSchema = z.object({

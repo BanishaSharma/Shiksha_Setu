@@ -72,8 +72,6 @@ export default function LoginPage() {
   // Student registration state
   const [regName, setRegName] = useState('');
   const [regEmail, setRegEmail] = useState('');
-  const [regPassword, setRegPassword] = useState('');
-  const [showRegPassword, setShowRegPassword] = useState(false);
   const [regClassId, setRegClassId] = useState(2);
   const [regRollNumber, setRegRollNumber] = useState('');
   const [regSection, setRegSection] = useState('A');
@@ -171,7 +169,6 @@ export default function LoginPage() {
   const handleRegisterStudent = async (e) => {
     e.preventDefault();
     clearMessages();
-    setShowRegPassword(false);
     setIsLoading(true);
 
     try {
@@ -181,7 +178,6 @@ export default function LoginPage() {
         body: JSON.stringify({
           name: regName,
           email: regEmail,
-          password: regPassword,
           classId: Number(regClassId),
           rollNumber: regRollNumber,
           section: regSection
@@ -192,9 +188,13 @@ export default function LoginPage() {
         throw new Error(data.error || 'Student registration failed');
       }
 
-      setSuccessMsg(`Registration successful! Your email verification token is: ${data.data.verificationToken}`);
-      setTokenInput(data.data.verificationToken || '');
-      setMode('verify_email');
+      setEmail(regEmail);
+      setMode('login');
+      setSuccessMsg(
+        data.data?.inviteEmailSent
+          ? 'Account created. Check your email and open the activation link to set your password, then sign in.'
+          : 'Account created. Ask your school administrator for the activation link emailed to you, set your password, then sign in.'
+      );
     } catch (err) {
       setErrorMsg(err.message);
     } finally {
@@ -219,16 +219,10 @@ export default function LoginPage() {
         throw new Error(data.error || 'Verification failed');
       }
 
-      setSuccessMsg('Email verified successfully!');
-      if (regEmail && regPassword) {
-        // Auto-login with the freshly registered credentials
-        const user = await login(regEmail, regPassword);
-        navigate(homeForRole(user.role), { replace: true });
-      } else {
-        setEmail(regEmail || '');
-        setMode('login');
-        setTokenInput('');
-      }
+      setSuccessMsg('Email verified successfully! You can now sign in.');
+      setEmail(regEmail || '');
+      setMode('login');
+      setTokenInput('');
     } catch (err) {
       setErrorMsg(err.message);
     } finally {
@@ -656,26 +650,9 @@ export default function LoginPage() {
                 </select>
               </div>
 
-              <div>
-                <label className="block font-bold text-slate-700 mb-1">Set Password (min 8 characters)</label>
-                <div className="relative">
-                  <input
-                    type={showRegPassword ? 'text' : 'password'}
-                    required
-                    minLength={8}
-                    autoComplete="new-password"
-                    value={regPassword}
-                    onChange={(e) => setRegPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="w-full pl-3 pr-11 py-2 rounded-xl border border-slate-200 bg-slate-50/50"
-                  />
-                  <PasswordVisibilityToggle
-                    visible={showRegPassword}
-                    onToggle={() => setShowRegPassword((visible) => !visible)}
-                    label={showRegPassword ? t('hidePassword') : t('showPassword')}
-                  />
-                </div>
-              </div>
+              <p className="text-[11px] text-slate-500 bg-blue-50 border border-blue-100 rounded-xl px-3 py-2">
+                Your account stays closed until you open the activation link we email you and choose your own password.
+              </p>
 
               <button
                 type="submit"

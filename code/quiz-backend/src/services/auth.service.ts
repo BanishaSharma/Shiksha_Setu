@@ -27,7 +27,7 @@ import { comparePassword, hashPassword } from "../utils/password.js";
 import { signToken } from "../utils/jwt.js";
 import { generateSecureToken, hashToken } from "../utils/token.js";
 import { logAuditAction } from "./audit.service.js";
-import { sendEmail, renderPasswordResetEmail, renderPasswordChangedEmail } from "./email.service.js";
+import { sendEmail, renderPasswordResetEmail, renderPasswordChangedEmail, renderInviteEmail } from "./email.service.js";
 import { AppError } from "../middleware/errorHandler.js";
 import type {
   LoginInput,
@@ -185,13 +185,16 @@ export async function getCurrentUser(tokenUser: AuthTokenPayload): Promise<AuthU
 }
 
 /**
- * Simplified Student Self-Registration via verified email (school ID or personal email).
- * Automatically keeps track of the registered student in the database registry.
+ * Student self-registration. The account is created in INVITED status with no
+ * usable password; the student chooses their own password from the single-use
+ * activation link emailed to them. Until then sign-in is rejected, so a
+ * freshly registered account can never be opened without proving ownership of
+ * the email address (same rule as admin-provisioned students and teachers).
  */
 export async function registerStudent(
   input: StudentRegisterInput,
   ipAddress?: string
-): Promise<{ message: string; verificationToken: string; userId: number; status: "pending_verification" }> {
+): Promise<{ message: string; userId: number; status: "invited"; inviteEmailSent: boolean }> {
   const email = input.email.trim().toLowerCase();
   const domain = email.split("@")[1];
   if (!domain || !domain.includes(".")) {
@@ -204,20 +207,21 @@ export async function registerStudent(
     throw new AppError("An account with this email address already exists. Please sign in or reset your password.", 409);
   }
 
-  const passwordHash = await hashPassword(input.password);
+  // Throwaway hash: replaced when the student sets a password from the email.
+  const passwordHash = await hashPassword(generateSecureToken());
   const client = await getClient();
 
   try {
     await client.query("BEGIN;");
 
-    // Create user with status 'pending_verification' and isActive = false
+    // Create user with status 'invited' and isActive = false
     const userId = await createUser(client, {
       name: input.name.trim(),
       email,
       passwordHash,
       role: "student",
       isActive: false,
-      status: "pending_verification"
+      status: "invited"
     });
 
     const rollNumber = input.rollNumber?.trim() || `ROLL-${userId}`;
@@ -241,15 +245,16 @@ export async function registerStudent(
       userId
     });
 
-    // Generate secure email verification token
+    // Single-use, 48-hour password-setup token. Accepting it is what proves the
+    // student owns this mailbox, so a separate verification step is unnecessary.
     const rawToken = generateSecureToken();
     const tokenHash = hashToken(rawToken);
-    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
+    const expiresAt = new Date(Date.now() + 48 * 60 * 60 * 1000); // 48 hours
 
     await createVerificationToken(client, {
       userId,
       tokenHash,
-      tokenType: "student_verify",
+      tokenType: "student_invite",
       expiresAt
     });
 
@@ -257,18 +262,31 @@ export async function registerStudent(
 
     await logAuditAction({
       userId,
-      action: "STUDENT_REGISTER_PENDING_VERIFY",
+      action: "STUDENT_REGISTER_INVITED",
       resourceType: "student",
       resourceId: userId,
       details: { email, classId: input.classId, rollNumber },
       ipAddress
     });
 
+    // Email the activation link straight to the student (console fallback in
+    // development when no mail transport is configured). The raw token is never
+    // returned to the browser, otherwise anyone could set the password.
+    const frontendUrl = (process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/+$/, "");
+    const { delivered } = await sendEmail({
+      to: email,
+      ...renderInviteEmail(
+        input.name.trim(),
+        `${frontendUrl}/accept-invite?token=${rawToken}`,
+        "Student"
+      )
+    });
+
     return {
-      message: "Registration successful. Please verify your email before signing in.",
-      verificationToken: rawToken,
+      message: "Account created. Check your email and open the activation link to set your password.",
       userId,
-      status: "pending_verification"
+      status: "invited",
+      inviteEmailSent: delivered
     };
   } catch (err) {
     await client.query("ROLLBACK;");
