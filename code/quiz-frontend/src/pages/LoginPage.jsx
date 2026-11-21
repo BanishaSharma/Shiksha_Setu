@@ -51,7 +51,7 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const { login, language, changeLanguage, t, user, loading } = useAuth();
 
-  // Mode: 'login' | 'register_student' | 'verify_email' | 'accept_invite' | 'forgot_password' | 'reset_password'
+  // Mode: 'login' | 'register_student' | 'accept_invite' | 'forgot_password' | 'reset_password'
   // Deep links from emails land directly on the right flow with the token prefilled
   const initialToken = new URLSearchParams(window.location.search).get('token') || '';
   const initialMode = window.location.pathname.startsWith('/accept-invite')
@@ -80,7 +80,6 @@ export default function LoginPage() {
   const [tokenInput, setTokenInput] = useState(initialToken);
   const [newPasswordInput, setNewPasswordInput] = useState('');
   const [showInvitePassword, setShowInvitePassword] = useState(false);
-  const [resendEmailInput, setResendEmailInput] = useState('');
 
   // Forgotten-password flow
   const [forgotEmail, setForgotEmail] = useState('');
@@ -195,60 +194,6 @@ export default function LoginPage() {
           ? 'Account created. Check your email and open the activation link to set your password, then sign in.'
           : 'Account created. Ask your school administrator for the activation link emailed to you, set your password, then sign in.'
       );
-    } catch (err) {
-      setErrorMsg(err.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  // Verify Email
-  const handleVerifyEmail = async (e) => {
-    e.preventDefault();
-    clearMessages();
-    setIsLoading(true);
-
-    try {
-      const res = await fetch('/api/auth/verify-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token: tokenInput.trim() })
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || 'Verification failed');
-      }
-
-      setSuccessMsg('Email verified successfully! You can now sign in.');
-      setEmail(regEmail || '');
-      setMode('login');
-      setTokenInput('');
-    } catch (err) {
-      setErrorMsg(err.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  // Resend Email Verification
-  const handleResendVerification = async (e) => {
-    e.preventDefault();
-    clearMessages();
-    setIsLoading(true);
-
-    try {
-      const res = await fetch('/api/auth/resend-verification', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: resendEmailInput.trim() })
-      });
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || 'Failed to resend verification email');
-      }
-
-      setSuccessMsg(`New verification token generated: ${data.data.verificationToken}`);
-      setTokenInput(data.data.verificationToken || '');
     } catch (err) {
       setErrorMsg(err.message);
     } finally {
@@ -439,7 +384,6 @@ export default function LoginPage() {
             <h2 className="text-2xl font-black text-slate-900 tracking-tight">
               {mode === 'login' && t('login')}
               {mode === 'register_student' && t('studentRegistration')}
-              {mode === 'verify_email' && t('verifyEmail')}
               {mode === 'accept_invite' && t('activateAccount')}
               {mode === 'forgot_password' && t('forgotPasswordTitle')}
               {mode === 'reset_password' && t('setNewPassword')}
@@ -447,7 +391,6 @@ export default function LoginPage() {
             <p className="text-xs text-slate-500 mt-1">
               {mode === 'login' && t('signInPrompt')}
               {mode === 'register_student' && 'Create your student account with personal or school email'}
-              {mode === 'verify_email' && 'Enter the verification token received during registration'}
               {mode === 'accept_invite' && 'Enter your invitation token and choose a password'}
               {mode === 'forgot_password' && t('forgotPasswordPrompt')}
               {mode === 'reset_password' && t('resetPasswordPrompt')}
@@ -674,62 +617,7 @@ export default function LoginPage() {
             </form>
           )}
 
-          {/* 3. VERIFY EMAIL FORM */}
-          {mode === 'verify_email' && (
-            <form onSubmit={handleVerifyEmail} className="space-y-4 text-xs">
-              <div>
-                <label className="block font-bold text-slate-700 mb-1">Verification Token</label>
-                <input
-                  type="text"
-                  required
-                  value={tokenInput}
-                  onChange={(e) => setTokenInput(e.target.value)}
-                  placeholder="Paste 64-character token"
-                  className="w-full px-3 py-2.5 font-mono text-[11px] rounded-xl border border-slate-200 bg-slate-50/50"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition cursor-pointer disabled:opacity-50"
-              >
-                {isLoading ? 'Verifying...' : 'Verify Email Address'}
-              </button>
-
-              <div className="pt-3 border-t border-slate-100">
-                <label className="block font-bold text-slate-600 mb-1">Need a new token?</label>
-                <div className="flex gap-2">
-                  <input
-                    type="email"
-                    value={resendEmailInput}
-                    onChange={(e) => setResendEmailInput(e.target.value)}
-                    placeholder="Enter student email"
-                    className="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleResendVerification}
-                    className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg font-bold text-slate-700"
-                  >
-                    Resend
-                  </button>
-                </div>
-              </div>
-
-              <div className="text-center pt-2">
-                <button
-                  type="button"
-                  onClick={() => { clearMessages(); setMode('login'); }}
-                  className="text-blue-600 hover:underline font-semibold"
-                >
-                  ← Back to Login
-                </button>
-              </div>
-            </form>
-          )}
-
-          {/* 4. ACCEPT INVITATION FORM (teacher or student) */}
+          {/* 3. ACCEPT INVITATION FORM (teacher or student) */}
           {mode === 'accept_invite' && (
             <form onSubmit={handleAcceptInvite} className="space-y-3 text-xs">
               <div>
