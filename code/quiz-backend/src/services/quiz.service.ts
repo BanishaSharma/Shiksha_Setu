@@ -151,6 +151,12 @@ export async function submitQuizAttempt(
     seenQuestionIds.add(ans.questionId);
   }
 
+  // A submission with nothing selected is not an attempt. Rejecting it here stops
+  // blank quizzes from creating zero-score attempts that pollute every report.
+  if (!answers.some((ans) => ans.selectedAnswer)) {
+    throw new AppError("Answer at least one question before submitting the quiz.", 400);
+  }
+
   const scored = scoreSubmittedAnswers(scoringQuestions, answers);
   const { score, totalQuestions, percentage, results: evaluatedAnswers } = scored;
 

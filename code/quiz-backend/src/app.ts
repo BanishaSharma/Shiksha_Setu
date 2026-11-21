@@ -10,6 +10,7 @@ import announcementRoutes from "./routes/announcements.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
 import quizRoutes from "./routes/quiz.routes.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import { getEmailTransport } from "./services/email.service.js";
 
 import fs from "node:fs";
 
@@ -44,11 +45,15 @@ if (!isServerless) {
   app.use(express.static(frontendPath));
 }
 
-// Health check endpoint
+// Health check endpoint. Also reports which email transport would be used so
+// production sending can be confirmed without triggering a real email.
 app.get("/api/health", (_req, res) => {
+  const email = getEmailTransport();
   res.status(200).json({
     success: true,
-    message: "ShikshaSetu API is running"
+    message: "ShikshaSetu API is running",
+    emailTransport: email.mode,
+    emailFrom: email.from
   });
 });
 

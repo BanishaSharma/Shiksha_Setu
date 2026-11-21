@@ -5,6 +5,7 @@ import LoginPage from './pages/LoginPage.jsx';
 import StudentDashboard from './pages/StudentDashboard.jsx';
 import TeacherDashboard from './pages/TeacherDashboard.jsx';
 import AdminDashboard from './pages/AdminDashboard.jsx';
+import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
 
 function ProtectedRoute({ children, allowedRoles }) {
   const { user, loading, t } = useAuth();
@@ -76,6 +77,9 @@ export default function App() {
           <Route path="/forgot-password" element={<LoginPage />} />
           <Route path="/reset-password" element={<LoginPage />} />
           <Route path="/accept-invite" element={<LoginPage />} />
+
+          {/* Public policy page referenced by the sign-in consent screen */}
+          <Route path="/privacy" element={<PrivacyPolicy />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
