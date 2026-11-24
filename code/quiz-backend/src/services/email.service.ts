@@ -159,6 +159,17 @@ export function getEmailTransport(): { mode: SendEmailResult["mode"]; from: stri
   return { mode: "console", from };
 }
 
+/** Deliver through the configured SMTP relay. */
+async function sendViaSmtp(from: string, input: SendEmailInput): Promise<void> {
+  await getTransporter().sendMail({
+    from,
+    to: input.to,
+    subject: input.subject,
+    text: input.text,
+    html: input.html
+  });
+}
+
 export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult> {
   const gmail = gmailOAuth();
   if (!process.env.SMTP_HOST && !gmail) {
@@ -186,17 +197,20 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
 
   try {
     if (gmail) {
-      await sendViaGmailApi(gmail, from, input);
-      console.log(`[EMAIL] Sent "${input.subject}" to ${input.to} from ${from} via Gmail API`);
-      return { delivered: true, mode: "gmail-api" };
+      try {
+        await sendViaGmailApi(gmail, from, input);
+        console.log(`[EMAIL] Sent "${input.subject}" to ${input.to} from ${from} via Gmail API`);
+        return { delivered: true, mode: "gmail-api" };
+      } catch (gmailErr) {
+        // A revoked/expired refresh token must not take SMTP down with it:
+        // the relay is a separate credential and may still be healthy.
+        const reason = gmailErr instanceof Error ? gmailErr.message : String(gmailErr);
+        console.error(`[EMAIL] Gmail API failed for "${input.subject}" to ${input.to}: ${reason}`);
+        if (!process.env.SMTP_HOST) throw gmailErr;
+        console.warn(`[EMAIL] Retrying "${input.subject}" to ${input.to} over SMTP`);
+      }
     }
-    await getTransporter().sendMail({
-      from,
-      to: input.to,
-      subject: input.subject,
-      text: input.text,
-      html: input.html
-    });
+    await sendViaSmtp(from, input);
     console.log(`[EMAIL] Sent "${input.subject}" to ${input.to} from ${from}`);
     return { delivered: true, mode: "smtp" };
   } catch (err) {
