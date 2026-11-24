@@ -1,0 +1,2698 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://tiet-ucs503.github.io/ucs503p-202627odd-template/engineering/DEVELOPMENT_LOG/">
+      
+      
+        <link rel="prev" href="../DEPLOYMENT/">
+      
+      
+        <link rel="next" href="../ERROR_LOG/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  <title>UCS503: Software Engineering; Raghav
+    B. Venkataramaiyer @TIET</title>
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2020c-4.41%200-8-3.59-8-8s3.59-8%208-8%208%203.59%208%208-3.59%208-8%208m0-18A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202m1%205h-2v4H7v2h4v4h2v-4h4v-2h-4z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#development-log" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="UCS503 : Software Engineering : Project Template" class="md-header__button md-logo" aria-label="UCS503 : Software Engineering : Project Template" data-md-component="logo">
+      
+  <img src="../../assets/tiet-logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            UCS503 : Software Engineering : Project Template
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Development Log
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tiet-ucs503/ucs503p-202627odd-template" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ucs503p-202627odd-template
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="UCS503 : Software Engineering : Project Template" class="md-nav__button md-logo" aria-label="UCS503 : Software Engineering : Project Template" data-md-component="logo">
+      
+  <img src="../../assets/tiet-logo.svg" alt="logo">
+
+    </a>
+    UCS503 : Software Engineering : Project Template
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tiet-ucs503/ucs503p-202627odd-template" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ucs503p-202627odd-template
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../criteria-for-project-selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Criteria for Project Selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Assets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assets/dfd/DFD_CONVENTIONS_AND_SPECIFICATIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dfd
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../API/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DATABASE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Database Design &amp; Implementation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Decision Records (ADR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DEPLOYMENT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment &amp; Environment Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Log
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#2026-09-04-session-1-repository-audit-health-check-verification-engineering-documentation-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-09-04 — Session 1: Repository Audit, Health Check Verification &amp; Engineering Documentation Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2026-09-04 — Session 1: Repository Audit, Health Check Verification &amp; Engineering Documentation Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#date" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Date
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objective" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#initial-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial State
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#discrepancies-discovered-prompt-vs-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discrepancies Discovered (Prompt vs. Repository)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changes-made" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes Made
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-created" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Created
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-modified" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Modified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-deleted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Deleted
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependencies-addedremoved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies Added/Removed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commands-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands Run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tests-performed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests Performed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problems-encountered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems Encountered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fixes-applied" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixes Applied
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remaining-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remaining Work
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2026-09-05-session-2-postgresql-integration-hierarchical-schema-migrations-endpoint-implementation-scoring-engine-end-to-end-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-09-05 — Session 2: PostgreSQL Integration, Hierarchical Schema Migrations, Endpoint Implementation, Scoring Engine &amp; End-to-End Verification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2026-09-05 — Session 2: PostgreSQL Integration, Hierarchical Schema Migrations, Endpoint Implementation, Scoring Engine &amp; End-to-End Verification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#date_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Date
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objective_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#initial-state_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial State
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changes-made_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes Made
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-created_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Created
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-modified_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Modified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependencies-added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commands-run_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands Run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tests-performed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests Performed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#result_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problems-encountered_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems Encountered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verification_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remaining-work_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remaining Work
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2026-09-05-session-3-frontend-portal-implementation-cors-integration-full-stack-local-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-09-05 — Session 3: Frontend Portal Implementation, CORS Integration &amp; Full-Stack Local Execution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2026-09-05 — Session 3: Frontend Portal Implementation, CORS Integration &amp; Full-Stack Local Execution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#date_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Date
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objective_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changes-made_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes Made
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-created_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Created
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-modified_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Modified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependencies-added_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commands-run_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands Run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tests-performed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests Performed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#result_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2026-09-05-session-4-remote-frontend-merge-seed-expansion-dynamic-dashboard-migration-quiz-history-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-09-05 — Session 4: Remote Frontend Merge, Seed Expansion, Dynamic Dashboard Migration &amp; Quiz History API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2026-09-05 — Session 4: Remote Frontend Merge, Seed Expansion, Dynamic Dashboard Migration &amp; Quiz History API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#date_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Date
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objective_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changes-made_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes Made
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-modified_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Modified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commands-run_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands Run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tests-performed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests Performed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#result_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2026-09-05-session-3-full-platform-stabilization-authentication-role-workspaces-excel-import-doubt-system-end-to-end-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-09-05 — Session 3: Full Platform Stabilization, Authentication, Role Workspaces, Excel Import, Doubt System &amp; End-to-End Verification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2026-09-05 — Session 3: Full Platform Stabilization, Authentication, Role Workspaces, Excel Import, Doubt System &amp; End-to-End Verification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#date_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Date
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objective_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changes-made_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes Made
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-modified_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Modified
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-created_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Created
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#result_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Result
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2026-09-05-session-4-production-grade-authentication-authorization-lifecycle-hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-09-05 — Session 4: Production-Grade Authentication, Authorization &amp; Lifecycle Hardening
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2026-09-05 — Session 4: Production-Grade Authentication, Authorization &amp; Lifecycle Hardening">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#date_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Date
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objective_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changes-made_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes Made
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Results
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#session-2026-09-06-simplified-student-self-registration-registry-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session: 2026-09-06 — Simplified Student Self-Registration &amp; Registry Tracking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Session: 2026-09-06 — Simplified Student Self-Registration &amp; Registry Tracking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changes-made_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes Made
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#session-2026-09-06-teacher-account-deletion-invitation-resend-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session: 2026-09-06 — Teacher Account Deletion &amp; Invitation Resend Controls
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Session: 2026-09-06 — Teacher Account Deletion &amp; Invitation Resend Controls">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changes-made_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes Made
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ERROR_LOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LEARNING_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering Learning Notes &amp; Core Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SECURITY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security Architecture &amp; Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TESTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing &amp; Verification Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Journals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Journals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../journals/journal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Journal
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Journal
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../journals/journal/w1-ticket-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 1 : PostgreSQL Database Driver &amp; Connection Pool Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../journals/journal/w2-ticket-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 2 : Batch Excel (.xlsx) Question Bank Ingestion &amp; Header Normalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../journals/journal/w3-ticket-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 3 : Candidate Quiz Delivery Anti-Cheat Masking &amp; Atomic Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../journals/journal/w4-ticket-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 4 : React Frontend Runtime State Hardening &amp; Error Boundary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../journals/journal/w5-ticket-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 5 : Emailed Account Activation &amp; Removal of the Manual Verification Token Screen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../journals/journal/w6-ticket-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 6 : Restricting Student Roll Numbers to Digits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../journals/journal/w7-ticket-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Week 7 : Rejecting Empty Quiz Submissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="development-log">Development Log</h1>
+<h2 id="2026-09-04-session-1-repository-audit-health-check-verification-engineering-documentation-setup">2026-09-04 — Session 1: Repository Audit, Health Check Verification &amp; Engineering Documentation Setup</h2>
+<h3 id="date">Date</h3>
+<p>2026-09-04 (Local Time: 16:18 IST)</p>
+<h3 id="task">Task</h3>
+<p>Perform complete repository inspection, audit environment and dependencies, verify existing backend health check, identify discrepancies between prompt specifications and repository contents, and establish the central engineering documentation system.</p>
+<h3 id="objective">Objective</h3>
+<p>Ensure that development is grounded in the actual codebase state rather than assumptions, verify that the Node.js/Express server is operational, locate the local PostgreSQL installation, document baseline findings, and set up <code>docs/engineering/</code>.</p>
+<h3 id="initial-state">Initial State</h3>
+<ul>
+<li><strong>Git Branch:</strong> <code>development</code> (11 commits ahead of remote <code>origin/development</code>).</li>
+<li><strong>Untracked Files:</strong></li>
+<li><code>code/quiz-backend/package.json</code></li>
+<li><code>code/quiz-backend/package-lock.json</code></li>
+<li><code>code/quiz-backend/src/app.ts</code></li>
+<li><code>code/quiz-backend/src/server.ts</code></li>
+<li><code>code/quiz-backend/tsconfig.json</code></li>
+<li><strong>Directories:</strong></li>
+<li><code>code/quiz-database/</code>: Contained only <code>.gitkeep</code>.</li>
+<li><code>code/quiz-frontend/</code>: Contained only <code>.gitkeep</code>.</li>
+<li>Root directory (<code>d:/software project/</code>): Contained <code>antigravity-backend-prompt.md</code>, <code>schema.sql</code>, <code>seed.sql</code>, and <code>README (1).md</code>.</li>
+<li><strong>Backend Code:</strong></li>
+<li><code>src/app.ts</code>: Defined Express app with <code>express.json()</code> and <code>GET /api/health</code>.</li>
+<li><code>src/server.ts</code>: Started Express server on hardcoded port 5000.</li>
+<li>No routes, controllers, services, or mock data files were present in <code>code/quiz-backend/src/</code>.</li>
+<li><strong>Environment:</strong></li>
+<li>OS: Windows 11</li>
+<li>Node.js: <code>v24.13.0</code></li>
+<li>npm: <code>11.6.2</code></li>
+<li>TypeScript: <code>7.0.2</code></li>
+<li>Express: <code>^5.2.1</code></li>
+<li>PostgreSQL: Service <code>postgresql-x64-18</code> running locally with binaries located at <code>D:\postgres\bin\</code>.</li>
+</ul>
+<h3 id="discrepancies-discovered-prompt-vs-repository">Discrepancies Discovered (Prompt vs. Repository)</h3>
+<ol>
+<li><strong>Scaffolded Mock Files Missing:</strong>
+   <code>antigravity-backend-prompt.md</code> assumed <code>routes/quiz.routes.ts</code>, <code>controllers/quiz.controller.ts</code>, <code>services/quiz.service.ts</code>, and <code>data/mockData.ts</code> already existed with mock data. In reality, only <code>app.ts</code> and <code>server.ts</code> exist.</li>
+<li><strong>Database Schema Variation:</strong>
+   The root directory contains <code>schema.sql</code> and <code>seed.sql</code> provided by the database teammate. That schema implements a flat model (<code>quizzes</code> with plain text <code>subject</code>, no <code>classes</code> or <code>chapters</code>, and a separate <code>options</code> table). However, the prompt requires a hierarchical model (<code>classes</code> -&gt; <code>subjects</code> -&gt; <code>chapters</code> -&gt; <code>quizzes</code> -&gt; <code>questions</code> with <code>option_a..option_d</code>) to power the required educational browsing APIs.</li>
+</ol>
+<h3 id="changes-made">Changes Made</h3>
+<ul>
+<li>Created the comprehensive engineering documentation structure under <code>docs/engineering/</code>:</li>
+<li><code>DEVELOPMENT_LOG.md</code></li>
+<li><code>ARCHITECTURE.md</code></li>
+<li><code>ERROR_LOG.md</code></li>
+<li><code>DATABASE.md</code></li>
+<li><code>API.md</code></li>
+<li><code>SECURITY.md</code></li>
+<li><code>DECISIONS.md</code></li>
+<li><code>TESTING.md</code></li>
+<li><code>DEPLOYMENT.md</code></li>
+<li><code>LEARNING_NOTES.md</code></li>
+</ul>
+<h3 id="files-created">Files Created</h3>
+<ul>
+<li><code>docs/engineering/DEVELOPMENT_LOG.md</code></li>
+<li><code>docs/engineering/ARCHITECTURE.md</code></li>
+<li><code>docs/engineering/ERROR_LOG.md</code></li>
+<li><code>docs/engineering/DATABASE.md</code></li>
+<li><code>docs/engineering/API.md</code></li>
+<li><code>docs/engineering/SECURITY.md</code></li>
+<li><code>docs/engineering/DECISIONS.md</code></li>
+<li><code>docs/engineering/TESTING.md</code></li>
+<li><code>docs/engineering/DEPLOYMENT.md</code></li>
+<li><code>docs/engineering/LEARNING_NOTES.md</code></li>
+</ul>
+<h3 id="files-modified">Files Modified</h3>
+<ul>
+<li>None in this initial baseline audit step.</li>
+</ul>
+<h3 id="files-deleted">Files Deleted</h3>
+<ul>
+<li>None.</li>
+</ul>
+<h3 id="dependencies-addedremoved">Dependencies Added/Removed</h3>
+<ul>
+<li>None yet in this baseline audit step.</li>
+</ul>
+<h3 id="commands-run">Commands Run</h3>
+<ul>
+<li><code>git status</code> — Checked working directory and untracked files.</li>
+<li><code>git branch -a</code> — Checked local and remote branches.</li>
+<li><code>tree /F code</code> — Inspected directory structure of <code>code/</code>.</li>
+<li><code>node -v; npm -v</code> — Checked Node.js and npm versions.</li>
+<li><code>npm run build</code> (in <code>code/quiz-backend</code>) — Verified TypeScript compilation succeeds (<code>tsc</code>).</li>
+<li><code>npx tsx src/server.ts</code> — Started server for baseline verification.</li>
+<li><code>Invoke-RestMethod -Uri "http://localhost:5000/api/health" -Method GET</code> — Tested health endpoint.</li>
+<li><code>Get-Service *postgres*</code> — Checked Windows services for PostgreSQL.</li>
+<li><code>Get-CimInstance win32_service -Filter "Name = 'postgresql-x64-18'"</code> — Found PostgreSQL install path (<code>D:\postgres\bin\</code>).</li>
+<li><code>&amp; "D:\postgres\bin\psql.exe" --version</code> — Verified local PostgreSQL version (18.6).</li>
+</ul>
+<h3 id="tests-performed">Tests Performed</h3>
+<ul>
+<li>Health Check verification: Sent HTTP GET to <code>http://localhost:5000/api/health</code>. Received HTTP 200 with <code>{ "success": true, "message": "ShikshaSetu API is running" }</code>.</li>
+<li>TypeScript Build verification: Executed <code>tsc</code> without errors.</li>
+</ul>
+<h3 id="result">Result</h3>
+<p>Baseline operational state confirmed. The documentation framework is initialized and all discoveries and errors are accurately tracked.</p>
+<h3 id="problems-encountered">Problems Encountered</h3>
+<ol>
+<li><code>psql</code> command was not recognized in PowerShell terminal because <code>D:\postgres\bin</code> was not in PATH (Logged as <code>ERR-001</code>).</li>
+<li>PostgreSQL password authentication error when running non-interactive check (Logged as <code>ERR-002</code>).</li>
+<li>Discrepancy between prompt's assumed mock files and disk reality.</li>
+</ol>
+<h3 id="fixes-applied">Fixes Applied</h3>
+<ol>
+<li>Located PostgreSQL 18.6 binaries at <code>D:\postgres\bin\psql.exe</code> using WMI query on service <code>postgresql-x64-18</code>.</li>
+<li>Designed database configuration to use environment variables (<code>.env</code> / <code>pg.Pool</code>) to authenticate securely without hardcoding credentials.</li>
+<li>Updated implementation plan to scaffold full layered architecture from scratch.</li>
+</ol>
+<h3 id="verification">Verification</h3>
+<ul>
+<li>Server successfully booted and responded to <code>/api/health</code>.</li>
+<li>PostgreSQL 18.6 confirmed running as service <code>postgresql-x64-18</code>.</li>
+<li>Documentation structure established and verified.</li>
+</ul>
+<h3 id="remaining-work">Remaining Work</h3>
+<ul>
+<li>Complete database integration and quiz endpoints (addressed in Session 2).</li>
+</ul>
+<hr />
+<h2 id="2026-09-05-session-2-postgresql-integration-hierarchical-schema-migrations-endpoint-implementation-scoring-engine-end-to-end-verification">2026-09-05 — Session 2: PostgreSQL Integration, Hierarchical Schema Migrations, Endpoint Implementation, Scoring Engine &amp; End-to-End Verification</h2>
+<h3 id="date_1">Date</h3>
+<p>2026-09-05</p>
+<h3 id="task_1">Task</h3>
+<p>Implement the full PostgreSQL-backed quiz browsing and scoring feature across <code>code/quiz-database/</code> and <code>code/quiz-backend/</code> on branch <code>feature/quiz-database-integration</code>.</p>
+<h3 id="objective_1">Objective</h3>
+<ol>
+<li>Check out feature branch <code>feature/quiz-database-integration</code>.</li>
+<li>Author SQL migration files (<code>001_initial_schema.sql</code>) and seed files (<code>001_seed_quiz_data.sql</code>).</li>
+<li>Install dependencies (<code>pg</code>, <code>@types/pg</code>, <code>dotenv</code>, <code>zod</code>).</li>
+<li>Build database connection pool (<code>pg.Pool</code>), query helpers, and migration runners (<code>npm run db:migrate</code>, <code>npm run db:seed</code>).</li>
+<li>Implement the layered architecture (<code>routes/</code>, <code>controllers/</code>, <code>services/</code>, <code>schemas/</code>, <code>middleware/</code>, <code>types/</code>, <code>utils/</code>).</li>
+<li>Enforce strict server-side scoring and strip <code>correct_answer</code> from student question endpoints.</li>
+<li>Verify compilation (<code>npm run build</code>) and perform HTTP testing across all positive and negative test cases.</li>
+</ol>
+<h3 id="initial-state_1">Initial State</h3>
+<ul>
+<li>Feature branch <code>feature/quiz-database-integration</code> checked out from <code>development</code>.</li>
+<li>Only <code>app.ts</code> (<code>GET /api/health</code>) and <code>server.ts</code> existed in <code>code/quiz-backend/src/</code>.</li>
+<li><code>code/quiz-database/</code> was empty.</li>
+</ul>
+<h3 id="changes-made_1">Changes Made</h3>
+<ul>
+<li>Authored initial DDL migration in <code>code/quiz-database/migrations/001_initial_schema.sql</code>.</li>
+<li>Authored realistic school curriculum seed data in <code>code/quiz-database/seeds/001_seed_quiz_data.sql</code>.</li>
+<li>Authored <code>code/quiz-database/README.md</code>.</li>
+<li>Installed backend dependencies: <code>pg</code>, <code>dotenv</code>, <code>zod</code>, <code>@types/pg</code>.</li>
+<li>Configured connection pool in <code>code/quiz-backend/src/db/index.ts</code>.</li>
+<li>Authored parameterized queries in <code>code/quiz-backend/src/db/queries.ts</code>.</li>
+<li>Created migration and seed runner scripts in <code>code/quiz-backend/src/db/migrate.ts</code> and <code>seed.ts</code>.</li>
+<li>Authored Zod request validation schemas in <code>code/quiz-backend/src/schemas/quiz.schema.ts</code>.</li>
+<li>Authored centralized error handling and async wrapper in <code>code/quiz-backend/src/middleware/</code>.</li>
+<li>Authored business logic with transactional scoring in <code>code/quiz-backend/src/services/quiz.service.ts</code>.</li>
+<li>Authored HTTP request handlers in <code>code/quiz-backend/src/controllers/quiz.controller.ts</code>.</li>
+<li>Mounted routes in <code>code/quiz-backend/src/routes/quiz.routes.ts</code> and updated <code>app.ts</code> and <code>server.ts</code>.</li>
+<li>Created <code>.env.example</code> and verified <code>.gitignore</code> rules for <code>.env</code>.</li>
+<li>Updated <code>code/quiz-backend/tsconfig.json</code> to enable <code>"rootDir": "./src"</code> and <code>"outDir": "./dist"</code>.</li>
+</ul>
+<h3 id="files-created_1">Files Created</h3>
+<ul>
+<li><code>code/quiz-database/migrations/001_initial_schema.sql</code></li>
+<li><code>code/quiz-database/seeds/001_seed_quiz_data.sql</code></li>
+<li><code>code/quiz-database/README.md</code></li>
+<li><code>code/quiz-backend/.env.example</code></li>
+<li><code>code/quiz-backend/.env</code> (local credentials, gitignored)</li>
+<li><code>code/quiz-backend/src/types/quiz.types.ts</code></li>
+<li><code>code/quiz-backend/src/utils/apiResponse.ts</code></li>
+<li><code>code/quiz-backend/src/middleware/asyncHandler.ts</code></li>
+<li><code>code/quiz-backend/src/middleware/errorHandler.ts</code></li>
+<li><code>code/quiz-backend/src/schemas/quiz.schema.ts</code></li>
+<li><code>code/quiz-backend/src/db/index.ts</code></li>
+<li><code>code/quiz-backend/src/db/queries.ts</code></li>
+<li><code>code/quiz-backend/src/db/migrate.ts</code></li>
+<li><code>code/quiz-backend/src/db/seed.ts</code></li>
+<li><code>code/quiz-backend/src/services/quiz.service.ts</code></li>
+<li><code>code/quiz-backend/src/controllers/quiz.controller.ts</code></li>
+<li><code>code/quiz-backend/src/routes/quiz.routes.ts</code></li>
+</ul>
+<h3 id="files-modified_1">Files Modified</h3>
+<ul>
+<li><code>code/quiz-backend/package.json</code> — Added dependencies and <code>db:migrate</code> / <code>db:seed</code> scripts.</li>
+<li><code>code/quiz-backend/tsconfig.json</code> — Uncommented <code>rootDir</code> and <code>outDir</code>.</li>
+<li><code>code/quiz-backend/src/app.ts</code> — Mounted <code>/api</code> routes and error handler.</li>
+<li><code>code/quiz-backend/src/server.ts</code> — Integrated dotenv, configurable port, and graceful shutdown.</li>
+<li><code>docs/engineering/ERROR_LOG.md</code> — Documented <code>ERR-003</code>, <code>ERR-004</code>, and <code>ERR-005</code>.</li>
+<li><code>docs/engineering/TESTING.md</code> — Added executed test results for TST-001 to TST-012.</li>
+<li><code>docs/engineering/API.md</code> — Marked all endpoints as <code>IMPLEMENTED</code>.</li>
+<li><code>docs/engineering/DATABASE.md</code> — Added table statistics and verified row counts.</li>
+</ul>
+<h3 id="dependencies-added">Dependencies Added</h3>
+<ul>
+<li><code>pg</code> (<code>^8.23.0</code>)</li>
+<li><code>dotenv</code> (<code>^17.4.2</code>)</li>
+<li><code>zod</code> (<code>^4.5.4</code>)</li>
+<li><code>@types/pg</code> (<code>^8.23.1</code>) [dev]</li>
+</ul>
+<h3 id="commands-run_1">Commands Run</h3>
+<ul>
+<li><code>git checkout -b feature/quiz-database-integration</code></li>
+<li><code>npm install pg dotenv zod</code></li>
+<li><code>npm install -D @types/pg</code></li>
+<li><code>npm run db:migrate</code></li>
+<li><code>npm run db:seed</code></li>
+<li><code>npm run build</code></li>
+<li><code>node dist/server.js</code> (daemon mode for testing)</li>
+<li>Tested endpoints via <code>Invoke-RestMethod</code> (GET <code>/api/health</code>, GET <code>/api/classes</code>, GET <code>/api/classes/1/subjects</code>, GET <code>/api/subjects/1/chapters</code>, GET <code>/api/chapters/1/quizzes</code>, GET <code>/api/quizzes/1/questions</code>, POST <code>/api/quizzes/1/attempts</code>, and error scenarios).</li>
+</ul>
+<h3 id="tests-performed_1">Tests Performed</h3>
+<ul>
+<li>Executed full test suite (TST-001 through TST-012) against running server and PostgreSQL 18.</li>
+<li>Verified server-side scoring: evaluated 2 correct and 1 incorrect answer -&gt; Score 2/3 (67%).</li>
+<li>Verified client-injected score is ignored.</li>
+<li>Verified <code>correct_answer</code> is 100% stripped from <code>GET /api/quizzes/:quizId/questions</code>.</li>
+<li>Verified Zod validation error handling on invalid answer payload (HTTP 400).</li>
+<li>Verified mismatched question validation (HTTP 400).</li>
+<li>Verified non-existent quiz retrieval (HTTP 404).</li>
+</ul>
+<h3 id="result_1">Result</h3>
+<p>All 5 GET browsing endpoints and the POST attempt submission endpoint are fully implemented, connected to PostgreSQL, and verified.</p>
+<h3 id="problems-encountered_1">Problems Encountered</h3>
+<ol>
+<li><code>ERR-003</code>: Zod v4 syntax mismatch (<code>required_error</code> removed, <code>z.enum</code> requires <code>as const</code>). Fixed by updating schema syntax.</li>
+<li><code>ERR-004</code>: <code>tsconfig.json</code> had commented out <code>outDir</code>, emitting files inside <code>src/</code>. Fixed by uncommenting <code>outDir: "./dist"</code> and cleaning <code>src/</code>.</li>
+<li><code>ERR-005</code>: ESM module hoisting caused <code>db/index.ts</code> to evaluate before <code>dotenv/config</code> in <code>server.ts</code>. Fixed by adding <code>import "dotenv/config";</code> directly to <code>db/index.ts</code>.</li>
+</ol>
+<h3 id="verification_1">Verification</h3>
+<p>Full test suite passed with 100% expected status codes and response bodies. Database tables inspected post-test confirming atomic inserts in <code>quiz_attempts</code> and <code>answers</code>.</p>
+<h3 id="remaining-work_1">Remaining Work</h3>
+<ul>
+<li>Keep git changes local per user request (no pushing to GitHub).</li>
+</ul>
+<hr />
+<h2 id="2026-09-05-session-3-frontend-portal-implementation-cors-integration-full-stack-local-execution">2026-09-05 — Session 3: Frontend Portal Implementation, CORS Integration &amp; Full-Stack Local Execution</h2>
+<h3 id="date_2">Date</h3>
+<p>2026-09-05</p>
+<h3 id="task_2">Task</h3>
+<p>Implement an interactive frontend portal in <code>code/quiz-frontend/</code>, configure CORS and static serving in <code>code/quiz-backend/src/app.ts</code>, keep backend permanently active locally, and document how to run the full stack (Database + Backend + Frontend) locally without pushing to GitHub.</p>
+<h3 id="objective_2">Objective</h3>
+<p>Provide the user with an immediate, visual, fully functional student quiz experience that connects to PostgreSQL and the Express backend on <code>http://localhost:5000</code>.</p>
+<h3 id="changes-made_2">Changes Made</h3>
+<ul>
+<li>Authored interactive student portal in <code>code/quiz-frontend/index.html</code> with class/subject/chapter/quiz selection, quiz-taking interface, and instant server-side score display.</li>
+<li>Created <code>code/quiz-frontend/package.json</code>.</li>
+<li>Installed <code>cors</code> and <code>@types/cors</code> in <code>code/quiz-backend</code>.</li>
+<li>Enabled <code>cors()</code> middleware in <code>code/quiz-backend/src/app.ts</code> to allow cross-origin requests from any frontend port.</li>
+<li>Added static asset serving and SPA fallback middleware in <code>src/app.ts</code> to serve <code>code/quiz-frontend</code> directly on <code>http://localhost:5000/</code>.</li>
+<li>Kept the backend server continuously running in the background on port 5000.</li>
+</ul>
+<h3 id="files-created_2">Files Created</h3>
+<ul>
+<li><code>code/quiz-frontend/index.html</code></li>
+<li><code>code/quiz-frontend/package.json</code></li>
+</ul>
+<h3 id="files-modified_2">Files Modified</h3>
+<ul>
+<li><code>code/quiz-backend/package.json</code> — Added <code>cors</code> and <code>@types/cors</code>.</li>
+<li><code>code/quiz-backend/src/app.ts</code> — Added <code>cors</code> middleware and frontend static serving.</li>
+<li><code>docs/engineering/ERROR_LOG.md</code> — Documented <code>ERR-006</code> (Express 5 wildcard routing <code>*</code>).</li>
+<li><code>docs/engineering/DEPLOYMENT.md</code> — Updated with full-stack local execution instructions.</li>
+</ul>
+<h3 id="dependencies-added_1">Dependencies Added</h3>
+<ul>
+<li><code>cors</code> (<code>^2.8.5</code>)</li>
+<li><code>@types/cors</code> (<code>^2.8.17</code>) [dev]</li>
+</ul>
+<h3 id="commands-run_2">Commands Run</h3>
+<ul>
+<li><code>npm install cors; npm install -D @types/cors</code></li>
+<li><code>npm run build</code></li>
+<li><code>node dist/server.js</code> (started as background daemon)</li>
+<li><code>(Invoke-WebRequest -Uri "http://127.0.0.1:5000/" -UseBasicParsing).StatusCode</code> -&gt; Returned 200.</li>
+<li><code>Invoke-RestMethod -Uri "http://127.0.0.1:5000/api/health"</code> -&gt; Returned 200.</li>
+</ul>
+<h3 id="tests-performed_2">Tests Performed</h3>
+<ul>
+<li>Verified root URL <code>http://localhost:5000/</code> serves the interactive frontend with HTTP 200.</li>
+<li>Verified backend health endpoint <code>http://localhost:5000/api/health</code> continues to return HTTP 200 alongside static assets.</li>
+<li>Verified CORS headers allow cross-origin requests.</li>
+</ul>
+<h3 id="result_2">Result</h3>
+<p>Full stack is operational locally. The student portal is live and accessible at <code>http://localhost:5000/</code>. No code was pushed to remote GitHub.</p>
+<hr />
+<h2 id="2026-09-05-session-4-remote-frontend-merge-seed-expansion-dynamic-dashboard-migration-quiz-history-api">2026-09-05 — Session 4: Remote Frontend Merge, Seed Expansion, Dynamic Dashboard Migration &amp; Quiz History API</h2>
+<h3 id="date_3">Date</h3>
+<p>2026-09-05</p>
+<h3 id="task_3">Task</h3>
+<ol>
+<li>Pull the remote <code>master</code> branch from GitHub containing the teammate's updated React/Tailwind frontend into the local working branch <code>feature/quiz-database-integration</code>.</li>
+<li>Ensure quiz data, questions, curriculum hierarchy, and student progress are <strong>100% dynamic</strong> from PostgreSQL and not hardcoded.</li>
+<li>Integrate the updated frontend with the Express + PostgreSQL backend.</li>
+<li>Run the entire full stack locally and provide comprehensive engineering documentation.</li>
+<li>Strictly do not push changes to GitHub.</li>
+</ol>
+<h3 id="objective_3">Objective</h3>
+<p>Eliminate all mock / hardcoded arrays from the frontend codebase, connect the frontend seamlessly to the backend REST API via a development reverse proxy, expand curriculum seed data across Class 8–10, and implement attempt history tracking in the backend.</p>
+<h3 id="changes-made_3">Changes Made</h3>
+<ul>
+<li><strong>Git Synchronization &amp; Merge:</strong></li>
+<li>Fetched <code>origin/master</code> (commit <code>0278d4f</code> / PR #3).</li>
+<li>Merged <code>origin/master</code> into <code>feature/quiz-database-integration</code> (merge commit <code>006618c</code>).</li>
+<li>Resolved merge conflicts on <code>code/quiz-frontend/package.json</code> and <code>code/quiz-frontend/index.html</code> in favor of the React/Vite application.</li>
+<li><strong>Frontend Build &amp; Dependency Setup:</strong></li>
+<li>Added missing dependencies to <code>code/quiz-frontend/package.json</code>: <code>react</code> (<code>^18.3.1</code>), <code>react-dom</code> (<code>^18.3.1</code>), <code>react-router-dom</code> (<code>^7.1.3</code>), <code>vite</code> (<code>^6.1.1</code>), <code>@tailwindcss/vite</code>, and <code>@vitejs/plugin-react</code>.</li>
+<li>Configured scripts: <code>"dev": "vite"</code>, <code>"build": "vite build"</code>, <code>"preview": "vite preview"</code>.</li>
+<li>Executed <code>npm install</code> (installed 83 packages, 0 vulnerabilities).</li>
+<li>Fixed syntax bug in <code>code/quiz-frontend/src/App.jsx</code> where <code>import TeacherDashboard</code> was placed after the default export.</li>
+<li>Configured Vite development proxy in <code>code/quiz-frontend/vite.config.js</code>: forwards <code>/api</code> requests to <code>http://localhost:5000</code>.</li>
+<li><strong>Database &amp; Curriculum Seed Expansion:</strong></li>
+<li>Expanded <code>code/quiz-database/seeds/001_seed_quiz_data.sql</code> to include full curriculum across Class 8, Class 9, and Class 10 (Mathematics, Science, English, Social Science).</li>
+<li>Seeded 11 quizzes and 32 multiple-choice questions with answer keys across 10 chapters.</li>
+<li>Re-seeded database <code>shikshasetu_quiz</code> (<code>npm run db:seed</code>).</li>
+<li><strong>Backend Expansion — Attempts History Endpoint:</strong></li>
+<li>Created <code>GET /api/attempts</code> with optional <code>?studentId=</code> query parameter.</li>
+<li>Updated <code>code/quiz-backend/src/types/quiz.types.ts</code>: added <code>StudentAttemptHistoryItem</code> and updated <code>QuizAttemptResult</code> to return evaluated answer review items.</li>
+<li>Updated <code>code/quiz-backend/src/db/queries.ts</code>: implemented <code>findStudentAttempts()</code> joining <code>quiz_attempts</code> with <code>quizzes</code>, <code>chapters</code>, <code>subjects</code>, and <code>classes</code>.</li>
+<li>Updated <code>code/quiz-backend/src/services/quiz.service.ts</code>: added <code>getStudentAttempts()</code> domain method and included <code>correctAnswer</code> in evaluated answers returned on quiz submission.</li>
+<li>Updated <code>code/quiz-backend/src/controllers/quiz.controller.ts</code> and <code>src/routes/quiz.routes.ts</code>: registered <code>getStudentAttemptsHandler</code>.</li>
+<li><strong>Dynamic Frontend Migration (<code>StudentDashboard.jsx</code>):</strong></li>
+<li>Removed all hardcoded mock arrays: <code>quizQuestions</code>, <code>chaptersData</code>, <code>quizzesData</code>, and static history objects.</li>
+<li>Introduced dynamic state with React <code>useEffect</code> hooks:<ul>
+<li>Classes: <code>GET /api/classes</code></li>
+<li>Subjects: <code>GET /api/classes/:classId/subjects</code></li>
+<li>Chapters: <code>GET /api/subjects/:subjectId/chapters</code></li>
+<li>Quizzes: <code>GET /api/chapters/:chapterId/quizzes</code></li>
+<li>Questions: <code>GET /api/quizzes/:quizId/questions</code></li>
+<li>Submit Attempt: <code>POST /api/quizzes/:quizId/attempts</code></li>
+<li>Attempts History: <code>GET /api/attempts</code></li>
+</ul>
+</li>
+<li>Replaced hardcoded progress metrics with dynamic calculations derived from real attempt history records (completed quizzes count, average score percentage, subject-wise mastery).</li>
+<li>Replaced static history table with live database rows.</li>
+<li>Added review section displaying correct answers for each question upon quiz submission.</li>
+</ul>
+<h3 id="files-modified_3">Files Modified</h3>
+<ul>
+<li><code>code/quiz-backend/src/types/quiz.types.ts</code></li>
+<li><code>code/quiz-backend/src/db/queries.ts</code></li>
+<li><code>code/quiz-backend/src/services/quiz.service.ts</code></li>
+<li><code>code/quiz-backend/src/controllers/quiz.controller.ts</code></li>
+<li><code>code/quiz-backend/src/routes/quiz.routes.ts</code></li>
+<li><code>code/quiz-database/seeds/001_seed_quiz_data.sql</code></li>
+<li><code>code/quiz-frontend/package.json</code></li>
+<li><code>code/quiz-frontend/package-lock.json</code></li>
+<li><code>code/quiz-frontend/src/App.jsx</code></li>
+<li><code>code/quiz-frontend/src/pages/StudentDashboard.jsx</code></li>
+<li><code>code/quiz-frontend/vite.config.js</code></li>
+</ul>
+<h3 id="commands-run_3">Commands Run</h3>
+<ul>
+<li><code>git fetch origin master</code></li>
+<li><code>git merge origin/master</code></li>
+<li><code>npm install</code> (in <code>code/quiz-frontend/</code>)</li>
+<li><code>npm run db:seed</code> (in <code>code/quiz-backend/</code>)</li>
+<li><code>npm run build</code> (in <code>code/quiz-backend/</code>)</li>
+<li><code>npm run build</code> (in <code>code/quiz-frontend/</code>)</li>
+<li><code>node dist/server.js</code> (background process on port 5000)</li>
+<li><code>npx vite --port 5173</code> (background process on port 5173)</li>
+<li>API verification tests via <code>curl.exe</code>.</li>
+</ul>
+<h3 id="tests-performed_3">Tests Performed</h3>
+<ul>
+<li>Verified <code>npm run build</code> passes with zero errors for both backend (<code>tsc</code>) and frontend (<code>vite build</code>).</li>
+<li>Verified <code>GET /api/health</code> returns HTTP 200 OK.</li>
+<li>Verified <code>GET /api/attempts</code> returns history records joined with curriculum metadata.</li>
+<li>Verified <code>GET /api/quizzes/:quizId/questions</code> returns questions without <code>correct_answer</code> field.</li>
+<li>Verified <code>POST /api/quizzes/:quizId/attempts</code> grades submissions server-side in PostgreSQL transaction and returns score + solution review.</li>
+<li>Verified frontend dev server serves dynamic dashboard at <code>http://localhost:5173/</code>.</li>
+</ul>
+<h3 id="result_3">Result</h3>
+<p>The full stack is verified and running locally. The frontend is fully dynamic, connected directly to the Express backend and PostgreSQL database, with zero hardcoded quiz content. All work remains strictly local.</p>
+<hr />
+<h2 id="2026-09-05-session-3-full-platform-stabilization-authentication-role-workspaces-excel-import-doubt-system-end-to-end-verification">2026-09-05 — Session 3: Full Platform Stabilization, Authentication, Role Workspaces, Excel Import, Doubt System &amp; End-to-End Verification</h2>
+<h3 id="date_4">Date</h3>
+<p>2026-09-05 (Local Time: 17:15 IST)</p>
+<h3 id="task_4">Task</h3>
+<p>Transform the ShikshaSetu platform into a production-ready, stabilized full-stack system suitable for Punjab Government Schools (Classes 8, 9, 10). Implement authenticated role-based access control (Admin, Teacher, Student), strict class-scoping, teacher quiz and question authoring with bilingual Punjabi support, batch Excel question import (<code>.xlsx</code>), student academic doubt submission and teacher response system, admin user provisioning with active status management, and complete end-to-end automated testing with zero hardcoded application state.</p>
+<h3 id="objective_4">Objective</h3>
+<p>Ensure zero mock data across all pages, establish real database queries for all statistics and dashboards, prevent unauthorized class and route access, provide bilingual UI and question support (English + Punjabi), and verify all scenarios (A through F) with 100% automated test pass rate.</p>
+<h3 id="changes-made_4">Changes Made</h3>
+<ol>
+<li>
+<p><strong>Database Schema &amp; Data Layer (Migration 002 &amp; Seed 002):</strong>
+   - Created <code>code/quiz-database/migrations/002_full_platform_schema.sql</code>:</p>
+<ul>
+<li>Extended <code>users.role</code> check constraint to include <code>admin</code>.</li>
+<li>Added <code>is_active</code> (boolean) and <code>updated_at</code> to <code>users</code>.</li>
+<li>Created <code>students</code> profile table (<code>user_id</code>, <code>class_id</code>, <code>roll_number</code>, <code>section</code>).</li>
+<li>Created <code>teachers</code> profile table (<code>user_id</code>, <code>employee_id</code>, <code>qualification</code>).</li>
+<li>Created <code>teacher_class_assignments</code> table (<code>teacher_id</code>, <code>class_id</code>, <code>subject_id</code>).</li>
+<li>Added <code>created_by</code>, <code>status</code> (<code>draft</code>, <code>published</code>, <code>archived</code>), and <code>max_attempts</code> to <code>quizzes</code>.</li>
+<li>Added bilingual columns to <code>questions</code>: <code>question_text_pa</code>, <code>option_a_pa</code>, <code>option_b_pa</code>, <code>option_c_pa</code>, <code>option_d_pa</code>.</li>
+<li>Created <code>student_queries</code> table (<code>student_id</code>, <code>class_id</code>, <code>subject_id</code>, <code>chapter_id</code>, <code>title</code>, <code>description</code>, <code>status</code>).</li>
+<li>Created <code>query_responses</code> table (<code>query_id</code>, <code>responder_id</code>, <code>response_text</code>).</li>
+<li>Created <code>code/quiz-database/seeds/002_seed_full_platform_data.sql</code>:</li>
+<li>Provisioned accounts with real bcrypt password hashes (<code>Password@123</code>):</li>
+<li>Admin: <code>admin@shikshasetu.gov.in</code></li>
+<li>Teachers: <code>harpreet.math@punjab.gov.in</code>, <code>manjit.math@punjab.gov.in</code>, <code>gurpreet.teacher@punjab.gov.in</code></li>
+<li>Students: <code>gurleen.class8@punjab.gov.in</code>, <code>navjot.class9@punjab.gov.in</code>, <code>simran.class10@punjab.gov.in</code></li>
+<li>Configured teacher class and subject assignments.</li>
+<li>Added bilingual Punjabi translations to mathematics and science questions.</li>
+<li>Seeded initial student doubt threads and teacher pedagogical responses.</li>
+</ul>
+</li>
+<li>
+<p><strong>Backend Architecture &amp; Security:</strong>
+   - Installed production packages: <code>bcryptjs</code>, <code>jsonwebtoken</code>, <code>helmet</code>, <code>express-rate-limit</code>, <code>multer</code>, <code>xlsx</code>.
+   - Created <code>src/types/auth.types.ts</code> and <code>src/types/platform.types.ts</code>.
+   - Created <code>src/utils/password.ts</code> (bcrypt hashing/verification) and <code>src/utils/jwt.ts</code> (JWT signing/verification).
+   - Created Zod validation schemas: <code>auth.schema.ts</code>, <code>teacher.schema.ts</code>, <code>query.schema.ts</code>, <code>admin.schema.ts</code>.
+   - Implemented RBAC middleware <code>requireAuth</code>, <code>requireRole</code>, and <code>optionalAuth</code> in <code>src/middleware/auth.middleware.ts</code>.
+   - Updated <code>src/db/queries.ts</code> with over 20 new transactional queries for authentication, class scoping, teacher quizzes, doubt threads, and admin provisioning.
+   - Built domain services: <code>auth.service.ts</code>, <code>teacher.service.ts</code>, <code>excelImport.service.ts</code>, <code>query.service.ts</code>, <code>admin.service.ts</code>.
+   - Built controllers and mounted routes under <code>/api/auth</code>, <code>/api/teacher</code>, <code>/api/queries</code>, <code>/api/admin</code>.
+   - Hardened <code>src/controllers/quiz.controller.ts</code> with student class-scoping enforcement: students only receive their assigned class and receive HTTP 403 Forbidden if attempting to access unassigned class curriculum.</p>
+</li>
+<li>
+<p><strong>Frontend Architecture &amp; Bilingual UI:</strong>
+   - Created <code>src/i18n/translations.js</code>: Comprehensive dictionary for English and Punjabi (<code>pa</code>).
+   - Created <code>src/context/AuthContext.jsx</code>: Global authentication, token persistence, language toggle, and authenticated <code>apiFetch</code>.
+   - Created <code>src/components/Header.jsx</code>: Punjab Government branding, role badge (Admin/Teacher/Student), language toggle, and logout.
+   - Rebuilt <code>src/pages/LoginPage.jsx</code>: Real backend authentication supporting Student, Teacher, and Admin with demo credential pills.
+   - Rebuilt <code>src/pages/StudentDashboard.jsx</code>:</p>
+<ul>
+<li>Locked to student's enrolled class (e.g. Class 8).</li>
+<li>Interactive quiz runner with live timer, question progress grid, review flags, and bilingual English + Punjabi rendering.</li>
+<li>Immediate post-quiz result scorecard with question-by-question solution review.</li>
+<li>Attempt History tab populated from database attempts.</li>
+<li>"Doubts &amp; Inquiries" tab allowing students to ask subject teachers questions and view threaded replies.</li>
+<li>Rebuilt <code>src/pages/TeacherDashboard.jsx</code>:</li>
+<li>"My Quizzes": List quizzes with draft/published status toggling and deletion.</li>
+<li>"Quiz Builder": Multi-question bilingual quiz builder with correct answer selection.</li>
+<li>"Excel Import": <code>.xlsx</code> file upload parsing spreadsheet questions into published quizzes.</li>
+<li>"Student Results": Table of actual student attempts and percentages across assigned classes.</li>
+<li>"Student Doubts": Inbox for viewing student questions, replying inline, and toggling resolution status.</li>
+<li>Created <code>src/pages/AdminDashboard.jsx</code>:</li>
+<li>Real system overview metrics (<code>totalStudents</code>, <code>totalTeachers</code>, <code>totalQuizzes</code>, <code>totalAttempts</code>, <code>activeUsers</code>).</li>
+<li>Teachers Directory with active status toggle and class assignment modal.</li>
+<li>Students Directory with active status toggle and class enrollment modal.</li>
+<li>Provisioning forms for new teachers and students.</li>
+<li>Updated <code>src/App.jsx</code> with <code>ProtectedRoute</code> enforcing role-based route access.</li>
+</ul>
+</li>
+<li>
+<p><strong>Testing &amp; End-to-End Verification:</strong>
+   - Created <code>verify_all_scenarios.mjs</code> verifying Scenarios A through F against the live running server:</p>
+<ul>
+<li>Scenario A: Role-Based Authentication &amp; Access Control (Admin, Teacher, Student, bad credentials, RBAC 403 blocks).</li>
+<li>Scenario B: Student Class Scoping &amp; Access Control (Class 8 isolation, 403 on Class 9, attempt grading).</li>
+<li>Scenario C: Teacher Quiz Management (Bilingual question creation, lifecycle toggle, student visibility).</li>
+<li>Scenario D: Excel Question Import (<code>.xlsx</code> multipart parsing and database insertion).</li>
+<li>Scenario E: Student Doubts &amp; Inquiries (Question submission, teacher reply, thread retrieval).</li>
+<li>Scenario F: Admin Provisioning &amp; System Oversight (Database statistics, teacher creation, account deactivation/activation).</li>
+<li>All 25 automated assertions passed with 0 failures.</li>
+</ul>
+</li>
+</ol>
+<h3 id="files-modified_4">Files Modified</h3>
+<ul>
+<li><code>code/quiz-backend/.env.example</code></li>
+<li><code>code/quiz-backend/package.json</code></li>
+<li><code>code/quiz-backend/src/app.ts</code></li>
+<li><code>code/quiz-backend/src/controllers/quiz.controller.ts</code></li>
+<li><code>code/quiz-backend/src/db/queries.ts</code></li>
+<li><code>code/quiz-backend/src/routes/quiz.routes.ts</code></li>
+<li><code>code/quiz-backend/src/schemas/quiz.schema.ts</code></li>
+<li><code>code/quiz-backend/src/services/quiz.service.ts</code></li>
+<li><code>code/quiz-backend/src/types/quiz.types.ts</code></li>
+<li><code>code/quiz-backend/tsconfig.json</code></li>
+<li><code>code/quiz-frontend/src/App.jsx</code></li>
+<li><code>code/quiz-frontend/src/pages/LoginPage.jsx</code></li>
+<li><code>code/quiz-frontend/src/pages/StudentDashboard.jsx</code></li>
+<li><code>code/quiz-frontend/src/pages/TeacherDashboard.jsx</code></li>
+<li><code>docs/engineering/DEVELOPMENT_LOG.md</code></li>
+</ul>
+<h3 id="files-created_3">Files Created</h3>
+<ul>
+<li><code>code/quiz-backend/src/controllers/admin.controller.ts</code></li>
+<li><code>code/quiz-backend/src/controllers/auth.controller.ts</code></li>
+<li><code>code/quiz-backend/src/controllers/query.controller.ts</code></li>
+<li><code>code/quiz-backend/src/controllers/teacher.controller.ts</code></li>
+<li><code>code/quiz-backend/src/middleware/auth.middleware.ts</code></li>
+<li><code>code/quiz-backend/src/routes/admin.routes.ts</code></li>
+<li><code>code/quiz-backend/src/routes/auth.routes.ts</code></li>
+<li><code>code/quiz-backend/src/routes/query.routes.ts</code></li>
+<li><code>code/quiz-backend/src/routes/teacher.routes.ts</code></li>
+<li><code>code/quiz-backend/src/schemas/admin.schema.ts</code></li>
+<li><code>code/quiz-backend/src/schemas/auth.schema.ts</code></li>
+<li><code>code/quiz-backend/src/schemas/query.schema.ts</code></li>
+<li><code>code/quiz-backend/src/schemas/teacher.schema.ts</code></li>
+<li><code>code/quiz-backend/src/services/admin.service.ts</code></li>
+<li><code>code/quiz-backend/src/services/auth.service.ts</code></li>
+<li><code>code/quiz-backend/src/services/excelImport.service.ts</code></li>
+<li><code>code/quiz-backend/src/services/query.service.ts</code></li>
+<li><code>code/quiz-backend/src/services/teacher.service.ts</code></li>
+<li><code>code/quiz-backend/src/types/auth.types.ts</code></li>
+<li><code>code/quiz-backend/src/types/platform.types.ts</code></li>
+<li><code>code/quiz-backend/src/utils/jwt.ts</code></li>
+<li><code>code/quiz-backend/src/utils/password.ts</code></li>
+<li><code>code/quiz-database/migrations/002_full_platform_schema.sql</code></li>
+<li><code>code/quiz-database/seeds/002_seed_full_platform_data.sql</code></li>
+<li><code>code/quiz-frontend/src/components/Header.jsx</code></li>
+<li><code>code/quiz-frontend/src/context/AuthContext.jsx</code></li>
+<li><code>code/quiz-frontend/src/i18n/translations.js</code></li>
+<li><code>code/quiz-frontend/src/pages/AdminDashboard.jsx</code></li>
+<li><code>verify_all_scenarios.mjs</code></li>
+</ul>
+<h3 id="result_4">Result</h3>
+<p>The full platform is complete, authenticated, secured with RBAC and class-scoping, bilingual, and verified across all roles with zero mock data. All code and documentation remain committed to local branch <code>feature/quiz-database-integration</code>.</p>
+<h2 id="2026-09-05-session-4-production-grade-authentication-authorization-lifecycle-hardening">2026-09-05 — Session 4: Production-Grade Authentication, Authorization &amp; Lifecycle Hardening</h2>
+<h3 id="date_5">Date</h3>
+<p>2026-09-05 (Local Time: 17:50 IST)</p>
+<h3 id="task_5">Task</h3>
+<p>Implement production-grade authentication, account lifecycle, authorization, anti-spoofing, and security hardening for the ShikshaSetu platform across Admin, Teacher, and Student roles, with 100% test automation and complete UI support.</p>
+<h3 id="objective_5">Objective</h3>
+<ol>
+<li>Prohibit public teacher registration; establish admin-provisioned teacher lifecycle (<code>invited</code> -&gt; single-use secure SHA-256 hashed token -&gt; <code>active</code> upon password setup).</li>
+<li>Implement controlled student self-registration against <code>approved_email_domains</code> and <code>student_registry</code> pre-enrolled records with anti-spoofing class/roll verification.</li>
+<li>Add single-use email verification tokens (24h expiry) and single-use password reset tokens (1h expiry).</li>
+<li>Implement authenticated password change and administrative teacher editing.</li>
+<li>Create comprehensive audit logging (<code>audit_logs</code> table) scrubbing all passwords, tokens, hashes, and secrets.</li>
+<li>Enforce strict backend security boundaries (class scoping on quiz questions and attempts, immediate revocation of deactivated accounts).</li>
+<li>Verify all 19 security vectors and the complete end-to-end user scenario with automated test suites.</li>
+</ol>
+<h3 id="changes-made_5">Changes Made</h3>
+<ul>
+<li><strong>Database Schema &amp; Migrations:</strong></li>
+<li><code>code/quiz-database/migrations/003_auth_lifecycle_schema.sql</code>: Added <code>status</code> column to <code>users</code>; created <code>schools</code>, <code>approved_email_domains</code>, <code>student_registry</code>, <code>email_verification_tokens</code>, <code>password_reset_tokens</code>, and <code>audit_logs</code> tables with constraints and indexes.</li>
+<li><code>code/quiz-database/seeds/003_seed_registry_and_domains.sql</code>: Seeded 3 Punjab Government schools, 4 approved domains, and pre-approved registry records for Classes 8, 9, and 10.</li>
+<li><strong>Backend Architecture &amp; Security:</strong></li>
+<li><code>code/quiz-backend/src/utils/token.ts</code>: Cryptographically secure random token generation (32-byte hex) and SHA-256 hashing.</li>
+<li><code>code/quiz-backend/src/services/audit.service.ts</code>: Structured audit logger with recursive key scrubber omitting <code>password</code>, <code>hash</code>, <code>token</code>, <code>secret</code>, and <code>jwt</code>.</li>
+<li><code>code/quiz-backend/src/middleware/auth.middleware.ts</code>: Validates <code>dbUser.status === 'active'</code> and <code>dbUser.isActive === true</code> on every authenticated request; immediately rejects invited (403), pending verification (403), and deactivated (403) accounts.</li>
+<li><code>code/quiz-backend/src/services/auth.service.ts</code>:<ul>
+<li><code>loginUser</code>: Account status validation before password comparison (prevents premature access for invited/unverified/deactivated accounts).</li>
+<li><code>registerStudent</code>: Domain whitelist validation, <code>student_registry</code> anti-spoofing comparison, initial status <code>pending_verification</code>, <code>isActive = false</code>, generation of single-use verification token.</li>
+<li><code>verifyStudentEmail</code>: Single-use verification token validation and transition to <code>active</code>.</li>
+<li><code>resendVerificationEmail</code>: Invalidates old token and generates fresh verification token.</li>
+<li><code>acceptTeacherInvite</code>: Single-use invitation token validation, password setup, transition to <code>active</code>.</li>
+<li><code>changePassword</code>: Current password validation and hash update for authenticated users.</li>
+<li><code>forgotPassword</code> &amp; <code>resetPassword</code>: 1-hour single-use token lifecycle.</li>
+</ul>
+</li>
+<li><code>code/quiz-backend/src/services/admin.service.ts</code>:<ul>
+<li><code>createTeacherAccount</code>: Begins in <code>status: 'invited'</code>, <code>isActive: false</code>, issues single-use token.</li>
+<li><code>editTeacher</code>: Profile updates (<code>PUT /api/admin/teachers/:teacherId</code>).</li>
+<li><code>setUserStatus</code>: Immediate account activation/deactivation with audit logging.</li>
+<li><code>getAuditLogs</code>: Returns tamper-evident audit logs.</li>
+</ul>
+</li>
+<li><code>code/quiz-backend/src/services/quiz.service.ts</code> &amp; <code>code/quiz-backend/src/controllers/quiz.controller.ts</code>:<ul>
+<li>Enforced class scoping in <code>getQuestionsForQuiz(quizId, studentClassId)</code>: students cannot inspect questions outside their assigned class (HTTP 403).</li>
+</ul>
+</li>
+<li><code>code/quiz-backend/src/routes/teacher.routes.ts</code>: Added <code>PATCH /quizzes/:quizId/publish</code> alias.</li>
+<li><strong>Frontend Architecture &amp; UX:</strong></li>
+<li><code>code/quiz-frontend/src/pages/LoginPage.jsx</code>: Multi-mode authentication view supporting Student Self-Registration, Email Verification, Teacher Invite Acceptance, Forgot Password, and Password Reset.</li>
+<li><code>code/quiz-frontend/src/pages/AdminDashboard.jsx</code>: Teacher status badges (<code>Invited</code>, <code>Active</code>, <code>Deactivated</code>), Teacher Invitation modal displaying single-use token and acceptance instructions, Edit Teacher modal, and Audit Logs tab.</li>
+<li><strong>Automated Verification:</strong></li>
+<li><code>verify_all_scenarios.mjs</code>: Updated to handle teacher invite acceptance; passes 26/26 tests.</li>
+<li><code>security_test_suite.mjs</code>: Automated suite verifying all 19 security vectors (100% pass: 25/25 assertions).</li>
+<li><code>final_e2e_verification.mjs</code>: Comprehensive end-to-end lifecycle scenario (100% pass: 18/18 assertions).</li>
+</ul>
+<h3 id="test-results">Test Results</h3>
+<ul>
+<li><code>verify_all_scenarios.mjs</code>: 26 PASSED, 0 FAILED</li>
+<li><code>security_test_suite.mjs</code>: 26 PASSED, 0 FAILED</li>
+<li><code>final_e2e_verification.mjs</code>: 18 PASSED, 0 FAILED</li>
+<li>Total automated tests passing: 70/70</li>
+</ul>
+<hr />
+<h2 id="session-2026-09-06-simplified-student-self-registration-registry-tracking">Session: 2026-09-06 — Simplified Student Self-Registration &amp; Registry Tracking</h2>
+<h3 id="objective_6">Objective</h3>
+<p>Streamline student onboarding by removing rigid pre-seeded registry barriers, allowing any valid personal or school email to register directly with token-based email verification, while maintaining registered student tracking in <code>student_registry</code> and preserving admin-verified teacher onboarding.</p>
+<h3 id="changes-made_6">Changes Made</h3>
+<ol>
+<li><strong>Database Layer:</strong>
+   - Migration <code>code/quiz-database/migrations/004_relax_student_registry.sql</code>: Made <code>school_id</code> and <code>roll_number</code> in <code>student_registry</code> nullable and dropped <code>uq_registry_school_class_roll</code> to allow open student onboarding across different sections and schools without roll number collisions.
+   - <code>code/quiz-backend/src/db/queries.ts</code>: Added <code>recordStudentInRegistry</code> to automatically track self-registered students in <code>student_registry</code> upon signup.</li>
+<li><strong>Backend Services &amp; Schemas:</strong>
+   - <code>code/quiz-backend/src/schemas/auth.schema.ts</code>: Updated <code>studentRegisterSchema</code> to accept any standard email format, optional <code>rollNumber</code>, optional <code>section</code>, and optional <code>phone</code>.
+   - <code>code/quiz-backend/src/services/auth.service.ts</code>:<ul>
+<li>Removed strict domain whitelist requirement; accepts personal emails (<code>@gmail.com</code>, <code>@yahoo.com</code>) as well as school IDs.</li>
+<li>Removed pre-existing registry prerequisite check; registers student directly and tracks them in <code>student_registry</code>.</li>
+<li>Generates 24-hour cryptographic email verification token for email verification.</li>
+<li><code>code/quiz-backend/src/server.ts</code>: Bound HTTP server to <code>0.0.0.0</code> for robust cross-environment reachability on Windows.</li>
+</ul>
+</li>
+<li><strong>Frontend UI/UX (<code>code/quiz-frontend/src/pages/LoginPage.jsx</code>):</strong>
+   - Added interactive student registration card with clear labels and class tier selection (Class 8, 9, 10).
+   - Added automatic login upon email verification: when a student verifies their token, they are immediately signed in and routed to <code>/student</code>.
+   - Maintained teacher invite activation and password reset flows.</li>
+<li><strong>Automated Verification:</strong>
+   - Updated <code>security_test_suite.mjs</code>: Verified open personal email student registration and duplicate conflict handling.
+   - Ran <code>verify_all_scenarios.mjs</code> (26/26 passed), <code>security_test_suite.mjs</code> (26/26 passed), and <code>final_e2e_verification.mjs</code> (18/18 passed).</li>
+</ol>
+<hr />
+<h2 id="session-2026-09-06-teacher-account-deletion-invitation-resend-controls">Session: 2026-09-06 — Teacher Account Deletion &amp; Invitation Resend Controls</h2>
+<h3 id="objective_7">Objective</h3>
+<p>Provide administrators the ability to delete teacher accounts with clean database cascading and resend invitations to teachers, generating fresh single-use activation tokens and invalidating prior expired or unaccepted tokens.</p>
+<h3 id="changes-made_7">Changes Made</h3>
+<ol>
+<li><strong>Database &amp; Queries (<code>code/quiz-backend/src/db/queries.ts</code>):</strong>
+   - Added <code>findTeacherById(teacherId)</code> to fetch teacher record joined with <code>users</code>.
+   - Added <code>deleteUserById(userId)</code> which cascades deletion to <code>teachers</code>, <code>teacher_class_assignments</code>, and token tables while cleanly setting <code>quizzes.created_by</code> and <code>audit_logs.user_id</code> to NULL.
+   - Leveraged <code>invalidateUserVerificationTokens(userId, 'teacher_invite')</code> to invalidate prior unaccepted invite tokens upon resend.</li>
+<li><strong>Backend API Endpoints (<code>admin.routes.ts</code>, <code>admin.controller.ts</code>, <code>admin.service.ts</code>):</strong>
+   - <code>DELETE /api/admin/teachers/:teacherId</code>: Validates admin authorization, deletes user account and cascaded teacher profile, logs <code>ADMIN_DELETE_TEACHER</code> audit record.
+   - <code>POST /api/admin/teachers/:teacherId/resend-invite</code>: Sets status to <code>invited</code>, invalidates old tokens, creates a fresh 48-hour cryptographic invitation token, logs <code>ADMIN_RESEND_TEACHER_INVITE</code>, and returns <code>inviteToken</code> and <code>inviteUrl</code>.</li>
+<li><strong>Frontend UI/UX (<code>code/quiz-frontend/src/pages/AdminDashboard.jsx</code>, <code>translations.js</code>):</strong>
+   - In Teachers table: Added <code>✉️ Resend Invite</code> button that immediately fetches a fresh token and opens the token modal.
+   - Added <code>🗑️ Delete</code> button in Teachers table with a dedicated confirmation modal warning about permanent removal of credentials and assignments.
+   - Added "Copy" button with "✓ Copied" clipboard feedback in the Teacher Invitation modal.
+   - Added bilingual translations in English and Punjabi for all new controls.</li>
+<li><strong>Automated Verification:</strong>
+   - Authored and verified <code>test_teacher_management.mjs</code>: verified teacher provisioning, invite resend token issuance, previous token invalidation, new token acceptance, deletion cascading, and 401 rejection on post-delete login.
+   - Re-verified all test suites: <code>verify_all_scenarios.mjs</code> (26/26), <code>security_test_suite.mjs</code> (26/26), and <code>final_e2e_verification.mjs</code> (18/18).</li>
+</ol>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2026 15:38:49 UTC">November 24, 2026</span>
+  </span>
+
+    
+    
+    
+      
+  
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Contributors">
+      
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg>
+      
+    </span>
+    <nav>
+      
+        <a href="mailto:bsharma1_be24@thapar.edu">Banisha</a>
+    </nav>
+  </span>
+
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../DEPLOYMENT/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Deployment &amp;amp; Environment Guide">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Deployment &amp; Environment Guide
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ERROR_LOG/" class="md-footer__link md-footer__link--next" aria-label="Next: Error Log">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Error Log
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025 <a href='https://bvraghav.com/'>Raghav B. Venkataramaiyer</a> &lt;<code style='color:inherit; background:transparent'>bv.raghav</code>&gt;
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/tiet-ucs503/ucs503p-202627odd-template" target="_blank" rel="noopener" title="Git Repo for UCS503P Project Template" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "header.autohide", "content.tabs.link", "navigation.tracking", "navigation.top", "toc.integrate", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="../../javascript/arithmatex.js"></script>
+      
+    
+  </body>
+</html>
