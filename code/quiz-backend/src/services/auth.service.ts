@@ -78,8 +78,9 @@ export async function loginUser(input: LoginInput, ipAddress?: string): Promise<
   // open a session from the student tab (or any other mismatched tab).
   if (input.role && input.role !== user.role) {
     const label = user.role === "admin" ? "administrator" : user.role;
+    const article = label === "administrator" ? "an" : "a";
     throw new AppError(
-      `This account is registered as a ${label}. Sign in using the ${label} tab.`,
+      `This account is registered as ${article} ${label}. Sign in using the ${label} tab.`,
       403
     );
   }
