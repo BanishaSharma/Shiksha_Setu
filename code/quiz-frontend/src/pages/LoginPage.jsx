@@ -153,7 +153,7 @@ export default function LoginPage() {
     setIsLoading(true);
 
     try {
-      const user = await login(email, password);
+      const user = await login(email, password, selectedRole);
       // replace: the signed-out screen leaves the history stack, so Back cannot
       // return to it once the session is open.
       navigate(homeForRole(user.role), { replace: true });
@@ -572,8 +572,14 @@ export default function LoginPage() {
                   <label className="block font-bold text-slate-700 mb-1">Roll Number (Optional)</label>
                   <input
                     type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]{1,10}"
+                    maxLength={10}
+                    title="Digits only, up to 10 digits"
                     value={regRollNumber}
-                    onChange={(e) => setRegRollNumber(e.target.value)}
+                    onChange={(e) =>
+                      setRegRollNumber(e.target.value.replace(/\D/g, '').slice(0, 10))
+                    }
                     placeholder="e.g. 101 (optional)"
                     className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/50"
                   />

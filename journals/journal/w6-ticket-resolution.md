@@ -1,61 +1,86 @@
-# Week 6 : Removing the Government Attribution from the Interface
+# Week 6 : Restricting Student Roll Numbers to Digits
 
-# Neutral Product Branding
+# Roll Number Input Validation
 
 ## Error:
 
-Every screen presented ShikshaSetu as an official Punjab government department website, although it is a student project hosted on its own domain:
+Student accounts could be created and edited with roll numbers that are not numbers, and the value then went straight into the registry and every report:
 
-> ShikshaSetu • Government of Punjab • Department of School Education
-> (amber "Punjab Ed" chip in the header, login subtitle, page footer, privacy footer and page title)
+> Roll No: `9A-01` / `IX-B` / `abc` — accepted by the registration form and stored as-is
 
 ## Relevant Context
 
-The attribution was not in one place. It lived in a dictionary key that three components rendered, plus static copy in `index.html` and hardcoded footer text on the login page:
+Three entry points wrote a roll number, and each validated it differently.
+
+The administrator's provision form already cleaned its input:
 
 ``` jsx
-<span className="hidden sm:inline text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">
-  Punjab Ed
-</span>
-<p className="text-[11px] text-slate-500 hidden sm:block">{t('govtPunjab')}</p>
+<input
+  type="text"
+  required
+  inputMode="numeric"
+  pattern="[0-9]{1,10}"
+  maxLength={10}
+  value={newStudent.rollNumber}
+  onChange={(e) =>
+    setNewStudent({ ...newStudent, rollNumber: e.target.value.replace(/\D/g, '').slice(0, 10) })
+  }
+/>
 ```
 
-``` js
-// en
-govtPunjab: "Government of Punjab • Department of School Education",
-// pa
-govtPunjab: "ਪੰਜਾਬ ਸਰਕਾਰ • ਸਕੂਲ ਸਿੱਖਿਆ ਵਿਭਾਗ",
+The self-registration form and the administrator's edit-student dialog did not:
+
+``` jsx
+<input
+  type="text"
+  value={regRollNumber}
+  onChange={(e) => setRegRollNumber(e.target.value)}
+  placeholder="e.g. 101 (optional)"
+/>
 ```
 
-The same claim was repeated in `<title>`/`<meta name="description">` and in the admin, curriculum and login footer strings ("Punjab State Government School Curriculum", "Punjab Government Schools").
+The API accepted anything as well, since the field only carried a length cap:
+
+``` typescript
+rollNumber: z.string().trim().max(50).optional().nullable(),
+```
+
+Only the admin schemas enforced the school's numeric format (`/^\d+$/`, at most 10 digits), so the same column could hold `101` from the admin form and `9A-01` from self-registration.
 
 ## Key Observation
 
-Users judge a service by who it claims to represent, and claiming a state education department on an independent deployment is inaccurate attribution that reads as an official government portal. Duplicating that claim across a dictionary key, static HTML and hardcoded JSX also meant a partial removal would leave stale copies of the label on other screens.
+Roll numbers are used as identifiers, not free text: they are sorted lexicographically in teacher class lists (`localeCompare`), printed on the student roster, matched against the class registry and copied into audit details. A non-numeric value silently breaks the ordering (`10` before `9`) and the registry match, while a value of unbounded length overflows the table column. Because only two of the three forms cleaned their input, the constraint had to live at the API boundary rather than in a single input component.
 
 ## Solution
 
-Replaced the key with a neutral subtitle that the header, login card and footer all read, removed the amber chip, and cleaned the remaining government wording in both languages:
+The registration schema now accepts only digits up to the registry's limit, while still allowing the field to be omitted:
+
+``` typescript
+// School roll numbers are numeric; the field is optional, so an empty value is allowed.
+rollNumber: z
+  .string()
+  .trim()
+  .max(10, "Roll number must be at most 10 digits.")
+  .regex(/^\d*$/, "Roll number must contain digits only.")
+  .optional()
+  .nullable(),
+```
+
+Both remaining inputs now strip everything but digits while typing and cap the length to ten, matching the admin provision form:
 
 ``` jsx
-<h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-none truncate">
-  {t('appTitle')}
-</h1>
-<p className="text-[11px] text-slate-500 hidden sm:block">{t('brandSubtitle')}</p>
-```
-
-``` js
-// en
-brandSubtitle: "Learning & Assessment Platform",
-// pa
-brandSubtitle: "ਸਿੱਖਿਆ ਅਤੇ ਮੁਲਾਂਕਣ ਪਲੇਟਫਾਰਮ",
-```
-
-``` html
-<title>ShikshaSetu • ਸਿੱਖਿਆ ਸੇਤੂ | Learning &amp; Assessment Platform</title>
-<meta name="description" content="ShikshaSetu - Learning and Assessment Platform for Classes 8, 9, and 10" />
+<input
+  type="text"
+  inputMode="numeric"
+  pattern="[0-9]{1,10}"
+  maxLength={10}
+  title="Digits only, up to 10 digits"
+  value={regRollNumber}
+  onChange={(e) => setRegRollNumber(e.target.value.replace(/\D/g, '').slice(0, 10))}
+  placeholder="e.g. 101 (optional)"
+/>
 ```
 
 **Because**
 
-The interface should describe the product, not an institution that does not operate it. Routing every occurrence through one translation key keeps the wording identical on the login page, header and footer, and removes the copies that would otherwise survive the next rebrand.
+A field that is used as a sort key and a registry match must have exactly one format, and a client-side mask alone is not a rule — anything posted directly to the API bypasses it. Enforcing the digits-only rule in the zod schema makes every entry point agree, and the input masks keep the user from typing a value the API would reject.

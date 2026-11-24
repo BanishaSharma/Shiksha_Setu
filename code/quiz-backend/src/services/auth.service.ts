@@ -74,6 +74,16 @@ export async function loginUser(input: LoginInput, ipAddress?: string): Promise<
     throw new AppError("Invalid email or password.", 401);
   }
 
+  // Each sign-in tab represents one role. An administrator credential must not
+  // open a session from the student tab (or any other mismatched tab).
+  if (input.role && input.role !== user.role) {
+    const label = user.role === "admin" ? "administrator" : user.role;
+    throw new AppError(
+      `This account is registered as a ${label}. Sign in using the ${label} tab.`,
+      403
+    );
+  }
+
   let studentId: number | undefined;
   let classId: number | undefined;
   let className: string | undefined;

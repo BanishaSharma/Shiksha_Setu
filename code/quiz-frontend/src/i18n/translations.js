@@ -17,6 +17,7 @@ export const translations = {
     adminRole: "Administrator",
     signInPrompt: "Sign in with your official school credentials",
     invalidCreds: "Invalid email or password. Please try again.",
+    wrongRoleLogin: "This account belongs to a different role. Pick the sign-in tab that matches your account.",
     loginSuccess: "Successfully signed in",
     
     // Navigation
@@ -366,6 +367,7 @@ export const translations = {
     adminRole: "ਪ੍ਰਸ਼ਾਸਕ (Admin)",
     signInPrompt: "ਆਪਣੇ ਸਕੂਲ ਖਾਤੇ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ",
     invalidCreds: "ਗਲਤ ਈਮੇਲ ਜਾਂ ਪਾਸਵਰਡ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    wrongRoleLogin: "ਇਹ ਖਾਤਾ ਕਿਸੇ ਹੋਰ ਭੂਮਿਕਾ ਦਾ ਹੈ। ਆਪਣੇ ਖਾਤੇ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਸਾਈਨ ਇਨ ਟੈਬ ਚੁਣੋ।",
     loginSuccess: "ਸਫਲਤਾਪੂਰਵਕ ਲਾਗਇਨ ਹੋਇਆ",
 
     // Navigation

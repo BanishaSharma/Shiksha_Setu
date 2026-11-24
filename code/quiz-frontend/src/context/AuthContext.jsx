@@ -59,11 +59,11 @@ export function AuthProvider({ children }) {
     return translations[language]?.[key] || translations.en?.[key] || key;
   };
 
-  const login = async (email, password) => {
+  const login = async (email, password, expectedRole) => {
     const res = await fetch('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email.trim(), password })
+      body: JSON.stringify({ email: email.trim(), password, role: expectedRole })
     });
     const json = await res.json();
     if (!res.ok || !json.success) {
@@ -71,6 +71,10 @@ export function AuthProvider({ children }) {
     }
 
     const { token: newToken, user: userData } = json.data;
+    // Never open a session for the wrong tab, even if the API let it through.
+    if (expectedRole && userData.role !== expectedRole) {
+      throw new Error(t('wrongRoleLogin'));
+    }
     setToken(newToken);
     setUser(userData);
     localStorage.setItem('authToken', newToken);

@@ -29,14 +29,23 @@ export const resetTokenSchema = z
 
 export const loginSchema = z.object({
   email: z.string().trim().email("Please provide a valid email address."),
-  password: z.string().min(1, "Password is required.")
+  password: z.string().min(1, "Password is required."),
+  // The sign-in tab the user chose. When present, the account role must match it.
+  role: z.enum(["student", "teacher", "admin"]).optional()
 });
 
 export const studentRegisterSchema = z.object({
   name: z.string().trim().min(2, "Full name must be at least 2 characters.").max(100),
   email: z.string().trim().email("Please provide a valid email address."),
   classId: z.number().int().positive("Please select a valid class tier."),
-  rollNumber: z.string().trim().max(50).optional().nullable(),
+  // School roll numbers are numeric; the field is optional, so an empty value is allowed.
+  rollNumber: z
+    .string()
+    .trim()
+    .max(10, "Roll number must be at most 10 digits.")
+    .regex(/^\d*$/, "Roll number must contain digits only.")
+    .optional()
+    .nullable(),
   section: z.string().trim().max(10).default("A").optional(),
   phone: z.string().trim().max(20).optional().nullable(),
   // Ignored: a self-registering student chooses their password from the

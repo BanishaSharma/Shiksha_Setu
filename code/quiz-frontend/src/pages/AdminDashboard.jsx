@@ -1580,8 +1580,17 @@ export default function AdminDashboard() {
                   <label className="font-bold text-slate-600 block mb-1">{t('rollNumber')}</label>
                   <input
                     type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]{1,10}"
+                    maxLength={10}
+                    title="Digits only, up to 10 digits"
                     value={editStudentData.rollNumber}
-                    onChange={(e) => setEditStudentData({ ...editStudentData, rollNumber: e.target.value })}
+                    onChange={(e) =>
+                      setEditStudentData({
+                        ...editStudentData,
+                        rollNumber: e.target.value.replace(/\D/g, '').slice(0, 10)
+                      })
+                    }
                     className="w-full p-2.5 border border-slate-200 rounded-xl"
                   />
                 </div>
